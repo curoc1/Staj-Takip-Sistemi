@@ -1,0 +1,12 @@
+/runtime/
+/evidence/
+/.photo-venv/
+node_modules/
+__pycache__/
+*.pyc
+*.db*
+*.sqlite*
+.env*
+*.log
+*.pem
+*.key

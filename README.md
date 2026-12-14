@@ -9,7 +9,8 @@
 | [`versions/demo/`](versions/demo/) | Demo | Statik tanıtım ve demo kaynakları |
 | [`versions/first/`](versions/first/) | FirstVersion | İlk tam sürüm (PHP 8.4 + SQLite, ilk mimari ve teslim dokümanları) |
 | [`versions/second/`](versions/second/) | SecondVersion | Önceki PHP/SQLite sürümü ve çok okullu hiyerarşik yapı |
-| [`versions/third/`](versions/third/) | ThirdVersion | V3 kaynak kodu ve beş tasarım. [Tasarım 4](versions/third/4.%20Tasar%C4%B1m/) otomasyonla birlikte [ana yayında](https://stajtakipsistemi.com/login). |
+| [`versions/third/`](versions/third/) | ThirdVersion | V3 kaynak kodu, beş tasarım ve e-posta otomasyonu |
+| [`versions/fifth/2. Tasarım/`](versions/fifth/2.%20Tasar%C4%B1m/) | **FifthVersion** | [Tasarım 2](https://tasarim2.stajtakipsistemi.com/) · Açık ve koyu tema, okul ve sınıf yönetimi, veli–öğrenci bağlantıları, staj ve devamsızlık takibi |
 | [`versions/desktop-admin/`](versions/desktop-admin/) | DesktopAdmin | Electron tabanlı masaüstü yönetici uygulaması |
 
 ## Güvenlik ve Gizlilik Notu
