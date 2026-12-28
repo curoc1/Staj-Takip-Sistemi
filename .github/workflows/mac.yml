@@ -41,23 +41,29 @@ jobs:
             mount="$RUNNER_TEMP/mount-$arch"
             mkdir -p "$mount"
             hdiutil attach -readonly -nobrowse -mountpoint "$mount" "$image"
-            target="$RUNNER_TEMP/STS-$arch.app"
-            ditto "$mount/STS Masaüstü.app" "$target"
+            mkdir -p "$RUNNER_TEMP/$arch"
+            target="$RUNNER_TEMP/$arch/STS.app"
+            ditto "$mount/STS.app" "$target"
             hdiutil detach "$mount"
             codesign --verify --deep --strict "$target"
-            exe="$target/Contents/MacOS/STS Masaüstü"
+            exe="$target/Contents/MacOS/STS"
             file "$exe"
             cpu="$arch"
             if [[ "$arch" = x64 ]]; then cpu=x86_64; fi
             lipo "$exe" -verify_arch "$cpu"
             shasum -a 256 "$image"
             if [[ "$(uname -m)" = "$cpu" ]] || arch -"$cpu" /usr/bin/true; then
+              export ELECTRON_ENABLE_LOGGING=1
               "$exe" >"$RUNNER_TEMP/launch-$arch.log" 2>&1 &
               pid=$!
               sleep 10
-              kill -0 "$pid" || { cat "$RUNNER_TEMP/launch-$arch.log"; exit 1; }
+              if ! kill -0 "$pid"; then
+                cat "$RUNNER_TEMP/launch-$arch.log"
+                find "$HOME/Library/Logs/DiagnosticReports" -name 'STS*.ips' -exec head -c 6500 {} \;
+                exit 1
+              fi
               ps -axww -o command >"$RUNNER_TEMP/ps-$arch"
-              grep -q "STS-$arch.app/Contents/Frameworks/.*--type=renderer" "$RUNNER_TEMP/ps-$arch" || { cat "$RUNNER_TEMP/launch-$arch.log"; exit 1; }
+              grep -q "STS.app/Contents/Frameworks/.*--type=renderer" "$RUNNER_TEMP/ps-$arch" || { cat "$RUNNER_TEMP/launch-$arch.log"; exit 1; }
               echo "Verified renderer $arch"
               kill "$pid"
               wait "$pid" || true

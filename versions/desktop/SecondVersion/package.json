@@ -62,7 +62,8 @@
       "target": "dmg",
       "icon": "assets/sts-mac.png",
       "category": "public.app-category.education",
-      "artifactName": "STS-macOS-${arch}.dmg"
+      "artifactName": "STS-macOS-${arch}.dmg",
+      "executableName": "STS"
     },
     "linux": {
       "target": [
