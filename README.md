@@ -14,8 +14,8 @@
 | [`versions/first/`](versions/first/) | FirstVersion | İlk tam sürüm (PHP 8.4 + SQLite, ilk mimari ve teslim dokümanları) |
 | [`versions/second/`](versions/second/) | SecondVersion | Önceki PHP/SQLite sürümü ve çok okullu hiyerarşik yapı |
 | [`versions/third/`](versions/third/) | ThirdVersion | V3 kaynak kodu, beş tasarım ve e-posta otomasyonu |
-| [4. sürüm](versions/fourth/) | FourthVersion | Web, Android ve Windows istemci kaynakları |
-| [5. sürüm](versions/fifth/) | FifthVersion | Ortak uygulama, sekiz tasarım ve istemci kaynakları |
+| [`versions/fourth/`](versions/fourth/) | FourthVersion | Web, Android ve Windows istemci kaynakları |
+| [`versions/fifth/`](versions/fifth/) | FifthVersion | Ortak uygulama, sekiz tasarım ve istemci kaynakları |
 | [`versions/desktop-admin/`](versions/desktop-admin/) | DesktopAdmin | Electron tabanlı masaüstü yönetici uygulaması |
 
 ## Yerel deneme
