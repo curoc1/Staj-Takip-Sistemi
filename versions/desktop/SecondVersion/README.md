@@ -1,10 +1,14 @@
 # STS Desktop SecondVersion · 2.0.0
 
+## [↓ Windows için indir · STS-Kurulum.exe](https://github.com/curoc1/Staj-Takip-Sistemi/releases/download/desktop-v2.0.0/STS-Kurulum.exe)
+
+Kurulum için yalnızca bu dosya yeterli. Kurmadan kullanmak isterseniz [taşınabilir sürümü indirin](https://github.com/curoc1/Staj-Takip-Sistemi/releases/download/desktop-v2.0.0/STS-Tasinabilir.exe).
+
 Windows 10/11 x64 için Staj Takip Sistemi yönetici istemcisi. Oturum açmak için internet ve kurum hesabı gerekir.
 
 ## İlk kullanım
 
-1. [GitHub sürümlerinden](https://github.com/curoc1/Staj-Takip-Sistemi/releases) kurulum için **STS-Kurulum.exe** veya kurmadan çalıştırmak için **STS-Tasinabilir.exe** dosyasını seçin. İki dosyayı birden indirmeniz gerekmez.
+1. İndirdiğiniz **STS-Kurulum.exe** dosyasını açın ve kurulum sihirbazını izleyin.
 2. Uygulama açılınca üst çubuktan kurumunuzun kullandığı tasarımı seçin. Sekiz adresin verileri farklı olabilir. Tasarım değişikliği oturumu kapatır.
 3. Kurum hesabınızla oturum açın. Okullar, Raporlar ve Denetim Günlüğü kısayolları hesabınızın yetkileriyle çalışır.
 
