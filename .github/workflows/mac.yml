@@ -5,7 +5,7 @@ on:
       runner:
         description: macOS image
         type: choice
-        options: [macos-latest, macos-15, macos-26]
+        options: [macos-latest, macos-15, macos-26, macos-15-intel]
         default: macos-latest
 permissions:
   contents: read
