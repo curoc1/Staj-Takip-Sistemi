@@ -1,0 +1,9 @@
+runtime/
+.photo-venv/
+.DS_Store
+*.swp
+*.swo
+
+evidence/
+__pycache__/
+*.sqlite*

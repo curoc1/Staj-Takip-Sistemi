@@ -1,2 +1,2 @@
 #!/usr/bin/env bash
-exec "${PHP_BIN:-php}" "$@"
+exec ${STS_PHP_BIN:-php} "$@"

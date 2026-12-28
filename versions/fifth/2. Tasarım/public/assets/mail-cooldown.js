@@ -1,18 +1,23 @@
-const cooldown = document.querySelector('[data-mail-cooldown]');
+'use strict';
 
-if (cooldown) {
-    const clock = cooldown.querySelector('[data-mail-cooldown-clock]');
-    const deadline = Date.now() + Number(cooldown.dataset.mailCooldown) * 1000;
+window.stsPage.register(view => {
+    const cooldown = document.querySelector('[data-mail-cooldown]');
 
-    function tick() {
-        const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-        if (remaining === 0) {
-            cooldown.remove();
-            return;
+    if (cooldown) {
+        const clock = cooldown.querySelector('[data-mail-cooldown-clock]');
+        const deadline = Date.now() + Number(cooldown.dataset.mailCooldown) * 1000;
+
+        function tick() {
+            if (view.signal.aborted) return;
+            const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+            if (remaining === 0) {
+                cooldown.remove();
+                return;
+            }
+            clock.textContent = Math.floor(remaining / 60) + ':' + String(remaining % 60).padStart(2, '0');
+            window.setTimeout(tick, 1000);
         }
-        clock.textContent = Math.floor(remaining / 60) + ':' + String(remaining % 60).padStart(2, '0');
-        window.setTimeout(tick, 1000);
-    }
 
-    tick();
-}
+        tick();
+    }
+});

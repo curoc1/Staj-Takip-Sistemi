@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>STS · Renk Çalışması</title>
+  <link rel="stylesheet" href="assets/sunum.css">
+  <link rel="stylesheet" href="assets/logo-tonlari.css">
+  <script src="assets/palettes.js" defer></script>
+  <script src="assets/sunum.js" defer></script>
+</head>
+<body>
+  <header class="presentation-head">
+    <div class="title-block"><span class="eyebrow">STAJ TAKİP SİSTEMİ / 21 ARALIK 2026</span><h1>Aynı yerleşim, farklı renk.</h1></div>
+    <p>3 tasarım · Her birinde orijinal + 4 alternatif<br><span class="offline-dot" aria-hidden="true"></span> Tamamen çevrimdışı · Yalnız örnek veriler</p>
+  </header>
+  <main>
+    <section class="controls" aria-label="Tasarım ve renk seçimi">
+      <fieldset><legend>Tasarım</legend><div class="design-picker"><label><input type="radio" name="tasarim" value="1" checked><span>1. Tasarım</span></label><label><input type="radio" name="tasarim" value="2"><span>2. Tasarım</span></label><label><input type="radio" name="tasarim" value="4"><span>4. Tasarım</span></label></div></fieldset>
+      <fieldset class="palette-field"><legend>Renk paleti</legend><div class="palette-picker"><label><input type="radio" name="palet" value="orijinal" checked><span><i class="swatch original" aria-hidden="true"></i>Orijinal</span></label><label><input type="radio" name="palet" value="grafit"><span><i class="swatch graphite" aria-hidden="true"></i>Grafit</span></label><label><input type="radio" name="palet" value="orman"><span><i class="swatch forest" aria-hidden="true"></i>Orman</span></label><label><input type="radio" name="palet" value="murdum"><span><i class="swatch plum" aria-hidden="true"></i>Mürdüm</span></label><label><input type="radio" name="palet" value="bakir"><span><i class="swatch copper" aria-hidden="true"></i>Bakır</span></label></div></fieldset>
+      <div class="utility"><a id="direct-link" href="onizlemeler/tasarim-1.html?palet=orijinal" target="_blank" rel="noopener">Tam sayfa aç ↗</a><a id="css-link" href="paletler/tasarim-1/orijinal.css" download>Palet CSS ↓</a></div>
+    </section>
+    <section class="palette-note" aria-label="Seçili paletin özeti"><div class="logo-sample"><img id="logo-sample" src="assets/tasarim-1/sts-logo-icon.png" alt="Seçili paletle STS logosu" width="84" height="48"></div><div><h2 id="palette-title">Orijinal</h2><p id="palette-description">Kaynak CSS renkleri; değişiklik uygulanmaz.</p></div><div class="principles"><span><b>01</b> Dolu ana işlem</span><span><b>02</b> Çerçeveli ikincil işlem</span><span><b>03</b> Belirgin seçili konum</span></div></section>
+    <div class="preview-caption"><span id="preview-caption" role="status" aria-live="polite">1. Tasarım / Orijinal</span><span>Okul yönetimi · Gerçek sınıflarla statik örnek</span></div>
+    <iframe id="preview" title="STS tasarım ve renk önizlemesi" src="onizlemeler/tasarim-1.html?palet=orijinal" sandbox="allow-scripts allow-same-origin allow-modals"></iframe>
+    <details class="presentation-notes"><summary>Sunum notları ve kullanım</summary><div class="notes-grid"><div><h2>Renk kararları</h2><p>Mavi zorunlu değildir; logo palete uyarlanır. Grafit, 7 Aralık dersindeki nötr koyu ton önerisini temel alır. Dört alternatifte onay yeşil, bekleme amber, düzeltme kırmızı kalır. Renklerin yanında durum adı da görünür.</p><p>Orijinal seçenek karşılaştırma referansıdır; yeni düğme hiyerarşisi yalnız alternatiflerde uygulanır.</p></div><div><h2>İnceleme</h2><p>“+ Alan Ekle” ile formu açın; dolu “Alanı Kaydet” ve çerçeveli “Vazgeç” düğmelerini karşılaştırın. Tab ile klavye odağını izleyin. “Tam sayfa aç” özgün yerleşimi daha geniş gösterir.</p><p>Seçimler adres çubuğuna yazılır: <code>?tasarim=4&amp;palet=orman</code>. Bağlantıyı aynı klasöre erişen bir cihazda açabilirsiniz.</p></div><div><h2>Ders referansları</h2><p>12 Ekim 51:17: aynı işlem, aynı stil.<br>23 Kasım: konum ve geri.<br>30 Kasım 16:27: ana eylem önceliği.<br>7 Aralık 25:01 ve 40:10: nötr koyu ton ve düğme tutarlılığı.</p><p>Kaynak: Pazartesi analizi, QA notları ve kullanıcı tarafından verilen ders notları.</p></div></div></details>
+  </main>
+  <footer class="presentation-footer"><span>Canlı sisteme bağlı değildir. Örnek işlemler kayıt oluşturmaz.</span><a href="RAPOR.md">Kısa rapor ve test kanıtı</a><a href="KULLANIM.md">CSS uygulama notları</a></footer>
+  <noscript><p>Palet seçici JavaScript gerektirir. <a href="onizlemeler/tasarim-1.html">1. tasarımın orijinalini açın.</a></p></noscript>
+</body>
+</html>

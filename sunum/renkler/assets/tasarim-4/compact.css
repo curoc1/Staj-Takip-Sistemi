@@ -1,0 +1,49 @@
+@media screen and (max-width: 760px) {
+ .page-app .workspace-header .workspace-header__inner {
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding-block:8px;
+ }
+ .page-app .workspace-header .sidebar-toggle {order:0}
+ .page-app .workspace-header .account {order:1; margin-left:auto; min-width:0; gap:5px}
+ .page-app .workspace-header .account>div {display:none}
+ .page-app .workspace-header .btn {font-size:14px; min-height:38px; padding:6px 9px}
+ .page-app .workspace-header .breadcrumbs, .page-app .workspace-header__title {
+  flex:1 0 100%;order:3;flex-wrap:nowrap;gap:8px;padding-top:6px;border-top:1px solid var(--line);
+ }
+ .page-app .workspace-header .breadcrumbs__list {font-size:14px;gap:3px;flex:1;min-width:0}
+ .page-app .workspace-header .breadcrumbs__item {overflow-wrap:normal;max-width:100%}
+ .page-app .workspace-header .breadcrumbs__item + li::before {margin-right:4px}
+ .page-app .workspace-header .breadcrumbs__current {overflow-wrap:anywhere}
+ .page-app .workspace-header .workspace-back {flex-shrink:0;font-size:14px;padding:5px 8px}
+ .page-app .kpi-strip {gap:6px; margin-bottom:16px}
+ .page-app .kpi-card {display:flex; flex-direction:column;align-items:center; justify-content:center; padding:12px 2px;gap:4px;min-width:0}
+ .page-app .kpi-card .metric-icon {display:none}
+ .page-app .kpi-card__value {order:0;align-self:center;font-size:24px}
+ .page-app .kpi-card__label {order:1;align-self:center;font-size:14px;line-height:1.35;text-align:center}
+ .kpi-full {display:none}
+ .kpi-short {display:inline}
+ .page-app .department-tabs {display:flex; flex-wrap:wrap; gap:4px; padding:0 0 6px; border-bottom:0;overflow:visible}
+ .page-app .department-tabs .tab-bar__item {
+  flex:1 1 28%; min-width:min(100%,90px); border:1px solid var(--line);border-radius:8px; padding:7px 4px;
+  min-height:44px; font-size:14px; line-height:1.35;overflow-wrap:normal;word-break:normal;text-align:center;gap:4px;
+ }
+ .page-app .page-head__actions,.page-app .panel__head-actions,.page-app .directory-tools,.page-app .create-actions {justify-content:flex-end; margin-inline-start:auto; gap:6px}
+ .page-app .page-head__actions .btn {padding:6px 8px;font-size:14px;min-height:38px}
+ .page-app .page-head,.page-app .schools-cover {padding:16px;gap:12px}
+ .page-app .page-head .page-head__title {font-size:clamp(21px,6vw,28px)}
+}
+@media print, screen and (min-width:761px){.kpi-short{display:none}}
+@media screen and (max-width:359px){
+ .page-app .workspace-header .btn{padding-inline:6px}
+ .page-app .department-tabs .tab-bar__item {flex-basis:42%}
+}
+@media screen {
+ .page-app .panel__head > button[data-open-create] {margin-inline-start:auto}
+ .page-app .panel__head > .create-actions {margin-inline-start:auto;justify-content:flex-end}
+}
+@media screen and (max-width:420px){
+ .page-app .school-tabs .tab-bar__item {font-size:14px;letter-spacing:-.02em;padding-inline:1px}
+}
+@media screen and (max-width:470px) {
+ .page-app .area-card dl {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}
+ .page-app .area-card dt {overflow-wrap:normal;font-size:14px}
+}

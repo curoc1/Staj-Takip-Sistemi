@@ -48,10 +48,12 @@ button.form = {
     },
 };
 
-const source = fs.readFileSync(path.join(__dirname, '../public/assets/confirm-action.js'), 'utf8');
-vm.runInNewContext(source, {document: {...document, getElementById: () => null}});
+const source = ['view.js','confirm-action.js'].map(name =>
+    fs.readFileSync(path.join(__dirname, '../public/assets', name), 'utf8')).join('\n');
+const runtime = {AbortController, window: {}};
+vm.runInNewContext(source, {...runtime, document: {...document, getElementById: () => null}});
 assert.equal(button.disabled, true);
-vm.runInNewContext(source, {document});
+vm.runInNewContext(source, {...runtime, document});
 assert.equal(button.disabled, false);
 button.form.requestSubmit(button);
 assert.equal(title.textContent, 'Arşivle — Deneme sınıfı');

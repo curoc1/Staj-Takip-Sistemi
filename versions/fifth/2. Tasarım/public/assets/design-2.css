@@ -342,7 +342,7 @@
         height: 19px;
         border: 1px solid currentColor;
         border-radius: 50%;
-        font: 700 .8125rem/1 Georgia, serif;
+        font: 700 14px/1 Georgia, serif;
     }
     .page-guide__button:hover, .page-guide__button:focus-visible { background: var(--mint); }
     .page-guide {

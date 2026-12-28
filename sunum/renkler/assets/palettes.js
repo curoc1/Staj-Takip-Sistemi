@@ -1,0 +1,67 @@
+"use strict";
+window.STS_PALETTES = {
+  "grafit": {
+    "name": "Grafit",
+    "subtitle": "Nötr, sakin ve kurumsal",
+    "accent": "#39464C",
+    "hover": "#253239",
+    "bg": "#F3F4F3",
+    "soft": "#F5F6F5",
+    "tree": "#E9EDEB",
+    "active": "#DAE2DE",
+    "ink": "#202B2A",
+    "muted": "#52615C",
+    "border": "#CFD8D3",
+    "strong": "#74877C",
+    "rail": "#243330",
+    "filter": "grayscale(1) brightness(.77)"
+  },
+  "orman": {
+    "name": "Orman",
+    "subtitle": "Derin yeşil, açık adaçayı",
+    "accent": "#245D49",
+    "hover": "#174333",
+    "bg": "#F3F6F2",
+    "soft": "#F5F8F3",
+    "tree": "#E8F0E5",
+    "active": "#D5E6D3",
+    "ink": "#223329",
+    "muted": "#526554",
+    "border": "#CEDCCC",
+    "strong": "#788E78",
+    "rail": "#20392C",
+    "filter": "grayscale(1) sepia(.7) saturate(2.2) hue-rotate(86deg) brightness(.78)"
+  },
+  "murdum": {
+    "name": "Mürdüm",
+    "subtitle": "Ölçülü mor, sıcak beyaz",
+    "accent": "#68437D",
+    "hover": "#4C2E60",
+    "bg": "#F7F4F7",
+    "soft": "#FAF7FA",
+    "tree": "#F0E9F1",
+    "active": "#E5D7E9",
+    "ink": "#342739",
+    "muted": "#6A586F",
+    "border": "#DFD2E2",
+    "strong": "#9A7EA3",
+    "rail": "#38253F",
+    "filter": "grayscale(1) sepia(.6) saturate(3) hue-rotate(225deg) brightness(.8)"
+  },
+  "bakir": {
+    "name": "Bakır",
+    "subtitle": "Sıcak toprak, taş yüzeyler",
+    "accent": "#805037",
+    "hover": "#603A27",
+    "bg": "#F8F5F0",
+    "soft": "#FBF8F3",
+    "tree": "#F0E9DF",
+    "active": "#E9D9C7",
+    "ink": "#382D26",
+    "muted": "#6B5A4D",
+    "border": "#DFD3C4",
+    "strong": "#A18C76",
+    "rail": "#3F3027",
+    "filter": "grayscale(1) sepia(.85) saturate(1.7) hue-rotate(340deg) brightness(.8)"
+  }
+};

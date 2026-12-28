@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PHP="${PHP_BIN:-php}"
+PHP="${STS_PHP_BIN:-php}"
 
 echo "[1/4] PHP 8.4 syntax lint across all .php files..."
 PHP_COUNT=0

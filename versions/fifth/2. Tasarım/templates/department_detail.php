@@ -244,14 +244,13 @@ $canEnroll = $isAdmin && $department['archived_at'] === null && $department['sch
             </div>
             <div class="table-wrap">
                 <table data-mobile-records class="data-table" id="department-students-table">
-                    <thead><tr><th>Öğrenci</th><th>No</th><th>Sınıf</th><?php if ($includeArchived): ?><th>Hesap durumu</th><?php endif; ?></tr></thead>
+                    <thead><tr><th>Öğrenci</th><th>No</th><th>Sınıf</th><?php if ($includeArchived): ?><th>Hesap durumu</th><?php endif; ?><?php if ($isAdmin && $department['archived_at'] === null): ?><th class="col-actions no-print">İşlemler</th><?php endif; ?></tr></thead>
                     <tbody>
                         <?php foreach ($departmentStudents as $student): ?>
                             <tr>
                                 <td><a class="table-link" href="/students/<?= $e($student['id']) ?><?= $archiveSuffix ?>"><?= $e($student['full_name']) ?></a>
                                     <?php if (!empty($student['active']) && $student['archived_at'] === null && $student['class_archived_at'] === null && empty($student['has_placement'])): ?>
                                         <div class="cell-sub">İşletmesiz</div>
-                                        <?php if ($isAdmin && $department['archived_at'] === null): ?><a class="btn btn--assign btn--sm no-print" href="/students/<?= $e($student['id']) ?><?= $archiveSuffix ?>#assign">İşletme Ata</a><?php endif; ?>
                                     <?php endif; ?>
                                 </td>
                                 <td><?= $e($student['student_no']) ?></td>
@@ -260,6 +259,9 @@ $canEnroll = $isAdmin && $department['archived_at'] === null && $department['sch
                                 </td>
                                 <?php if ($includeArchived): ?>
                                     <td><?= $student['archived_at'] !== null ? 'Arşivli' : ($student['active'] ? 'Aktif' : 'Pasif') ?></td>
+                                <?php endif; ?>
+                            <?php if ($isAdmin && $department['archived_at'] === null): ?>
+                                    <td class="col-actions no-print"><?php if (!empty($student['active']) && $student['archived_at'] === null && $student['class_archived_at'] === null && empty($student['has_placement'])): ?><a class="btn btn--assign btn--sm no-print" href="/students/<?= $e($student['id']) ?><?= $archiveSuffix ?>#assign">İşletme Ata</a><?php endif; ?></td>
                                 <?php endif; ?>
                             </tr>
                         <?php endforeach; ?>
@@ -309,7 +311,7 @@ $canEnroll = $isAdmin && $department['archived_at'] === null && $department['sch
                     <div class="field field--span-2">
                         <label class="field__label" for="teacher-password">Parola (Boşsa Otomatik Üretilir, 0 ile Başlayamaz)</label>
                         <div class="input-group">
-                            <input id="teacher-password" class="input mono" type="text" name="password" maxlength="72" autocomplete="new-password" placeholder="Boş bırakın veya üretin" data-auto-password>
+                            <input id="teacher-password" class="input mono" type="<?= $isAdmin ? 'text' : 'password' ?>" name="password" maxlength="72" autocomplete="new-password" placeholder="Boş bırakın veya üretin" data-auto-password>
                             <button type="button" class="btn btn--outline btn--sm" data-generate-password="teacher-password">Şifre Üret</button>
                             <button type="button" class="btn btn--outline btn--sm" data-copy-from="teacher-password">Kopyala</button>
                         </div>
@@ -518,7 +520,7 @@ $canEnroll = $isAdmin && $department['archived_at'] === null && $department['sch
                         <div class="field field--span-2">
                             <label class="field__label" for="off-pass">Parola (Boşsa Otomatik Üretilir)</label>
                             <div class="input-group">
-                                <input id="off-pass" class="input mono" type="text" name="password" maxlength="72" autocomplete="new-password" data-auto-password>
+                                <input id="off-pass" class="input mono" type="<?= $isAdmin ? 'text' : 'password' ?>" name="password" maxlength="72" autocomplete="new-password" data-auto-password>
                                 <button type="button" class="btn btn--outline btn--sm" data-generate-password="off-pass">Şifre Üret</button>
                                 <button type="button" class="btn btn--outline btn--sm" data-copy-from="off-pass">Kopyala</button>
                             </div>
@@ -791,7 +793,7 @@ $canEnroll = $isAdmin && $department['archived_at'] === null && $department['sch
             <div class="field field--span-2">
                 <label class="field__label" for="dept-st-pass">Öğrenci Şifresi</label>
                 <div class="input-group">
-                    <input id="dept-st-pass" class="input mono" type="text" name="password" maxlength="72" autocomplete="new-password" placeholder="Boş bırakın veya üretin" data-auto-password>
+                    <input id="dept-st-pass" class="input mono" type="<?= $isAdmin ? 'text' : 'password' ?>" name="password" maxlength="72" autocomplete="new-password" placeholder="Boş bırakın veya üretin" data-auto-password>
                     <button type="button" class="btn btn--outline btn--sm" data-generate-password="dept-st-pass">Şifre Üret</button>
                 </div>
             </div>

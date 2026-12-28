@@ -1350,6 +1350,14 @@ final class Kernel
 
     private function redirect(string $location): void
     {
+        // A fetch following a 303 loses its fragment. Let the signed-in view
+        // follow this same local destination with a GET, without repeating a POST.
+        if (($_SERVER['HTTP_X_STS_VISIT'] ?? '') === '1'
+            && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST'
+            && str_starts_with($location, '/') && !str_starts_with($location, '//')) {
+            $this->json(['location' => $location]);
+            return;
+        }
         http_response_code(303);
         header('Location: ' . $location);
     }

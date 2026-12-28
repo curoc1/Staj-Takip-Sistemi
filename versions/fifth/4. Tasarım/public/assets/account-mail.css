@@ -1,0 +1,9 @@
+.account-mail-opt-in {
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+}
+.account-mail-opt-in small { display: block; margin-top: 4px; }
+.account-mail-actions { align-items: start; }
+.account-mail-status { margin: 0 0 12px; font-size: .875rem; color: var(--muted); }

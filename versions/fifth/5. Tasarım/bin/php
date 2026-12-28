@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec ${STS_PHP_BIN:-php} "$@"

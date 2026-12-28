@@ -71,12 +71,6 @@
     }
     .profile-heading__identity h1 { font-weight: 675; overflow-wrap: anywhere; }
     .profile-heading__icon img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
-    /* Cover only the content being replaced. The existing boxes keep their
-       dimensions, and links, forms and the surrounding shell stay interactive. */
-    .main-shell[aria-busy="true"] :is(h1, #login-title, .auth-card__desc, .page-head__sub, .panel__title) {
-        position: relative;
-    }
-    .main-shell[aria-busy="true"] :is(h1, #login-title, .auth-card__desc, .page-head__sub, .panel__title)::after,
     .profile-heading__icon[data-photo-loading]::after,
     .screen-student_detail:has([data-profile-photo-upload] [aria-busy="true"]) .profile-heading__icon::after {
         content: "";
@@ -128,7 +122,7 @@
     }
     .profile-facts { display: grid; gap: 10px 16px; margin: 14px 0; }
     .profile-facts--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .profile-facts dt { color: var(--muted); font-size: .78rem; }
+    .profile-facts dt { color: var(--muted); font-size: max(14px, .875rem); }
     .profile-facts dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
     .profile-photo-controls { margin-block: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
     .profile-photo-controls h3 { margin: 0 0 10px; font-size: 1rem; }
@@ -172,9 +166,9 @@
     .profile-attendance__total--present { color: #215a43; background: #e7f4ed; }
     .profile-attendance__total--absent { color: #822e38; background: #f9e9ec; }
     .profile-attendance__total--excused { color: #4d3a8f; background: #eee9fb; }
-    .profile-attendance__total dt { font-size: .72rem; line-height: 1.2; }
+    .profile-attendance__total dt { font-size: max(14px, .875rem); line-height: 1.2; }
     .profile-attendance__total dd { margin: 3px 0 0; font-size: 1.2rem; line-height: 1.1; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .profile-attendance .cal-day { min-height: 33px; font-size: .82rem; }
+    .profile-attendance .cal-day { min-height: 33px; font-size: max(14px, .875rem); }
     .profile-attendance .cal-day.excused { color: #4d3a8f; background: #eee9fb; }
     .profile-attendance__legend { color: var(--muted); }
     .profile-timeline { list-style: none; margin: 0; padding: 0 0 0 22px; position: relative; }
@@ -182,9 +176,9 @@
     .profile-timeline__entry { position: relative; margin-top: 9px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: #faf9ff; }
     .profile-timeline__entry::before { content: ""; position: absolute; top: 17px; left: -21px; width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--teal); background: #fff; }
     .profile-timeline__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 8px 12px; }
-    .profile-timeline__head p { margin: 4px 0 0; color: var(--muted); font-size: .82rem; }
+    .profile-timeline__head p { margin: 4px 0 0; color: var(--muted); font-size: max(14px, .875rem); }
     .profile-timeline__states { display: flex; flex-wrap: wrap; gap: 4px; }
-    .profile-timeline__entry .table-link { display: inline-block; padding-block: 4px; font-size: .85rem; }
+    .profile-timeline__entry .table-link { display: inline-block; padding-block: 4px; font-size: max(14px, .875rem); }
     .login-cover { background-image: linear-gradient(0deg, #211e4d 0%, #211e4dc7 48%, #211e4d35 100%), url('/assets/egitim.jpg'); }
     .login-cover .cover-copy::before { background: #a99afa; }
     .auth-card__notice .alert {
@@ -313,7 +307,7 @@
             flex-direction: column;
             gap: 2px;
             padding: 6px 2px;
-            font-size: clamp(.75rem, 3.3vw, .8125rem);
+            font-size: 14px;
         }
         :is(.department-tabs, .school-tabs) .tab-bar__count { max-width: 100%; }
     }

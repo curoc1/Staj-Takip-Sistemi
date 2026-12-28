@@ -463,7 +463,6 @@ if ($defaultTerm === null && $terms !== []) {
     <section class="panel" id="student-account">
         <div class="panel__head">
             <h2 class="panel__title">Öğrenci Hesap Kontrolleri</h2>
-            <span class="pill pill--neutral">Gönderilen e-posta sayısı: <?= $e((int) ($stMail['sent_count'] ?? 0)) ?></span>
             <?php if ($studentLocked): ?>
                 <span class="pill pill--danger">Geçici Kilitli</span>
             <?php endif; ?>

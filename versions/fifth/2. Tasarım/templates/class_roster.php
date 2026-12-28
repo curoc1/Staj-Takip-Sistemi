@@ -164,7 +164,7 @@ foreach ($schoolClasses as $schoolClass) {
                         <div class="field field--span-2">
                             <label class="field__label" for="sg-password">Öğrenci şifresi</label>
                             <div class="input-group">
-                                <input id="sg-password" class="input mono" type="text" name="password" maxlength="72" autocomplete="new-password" placeholder="Boş bırakın veya üretin" data-auto-password>
+                                <input id="sg-password" class="input mono" type="<?= $isAdmin ? 'text' : 'password' ?>" name="password" maxlength="72" autocomplete="new-password" placeholder="Boş bırakın veya üretin" data-auto-password>
                                 <button type="button" class="btn btn--outline btn--sm" data-generate-password="sg-password">Şifre Üret</button>
                                 <button type="button" class="btn btn--outline btn--sm" data-copy-from="sg-password">Kopyala</button>
                             </div>
@@ -210,7 +210,7 @@ foreach ($schoolClasses as $schoolClass) {
                         <div class="field field--span-2" data-guardian-password-wrap>
                             <label class="field__label" for="sg-guardian-pass">Yeni veli şifresi</label>
                             <div class="input-group">
-                                <input id="sg-guardian-pass" class="input mono" type="text" name="guardian_password" maxlength="72" autocomplete="new-password" placeholder="Boş bırakın veya üretin" data-auto-password>
+                                <input id="sg-guardian-pass" class="input mono" type="<?= $isAdmin ? 'text' : 'password' ?>" name="guardian_password" maxlength="72" autocomplete="new-password" placeholder="Boş bırakın veya üretin" data-auto-password>
                                 <button type="button" class="btn btn--outline btn--sm" data-generate-password="sg-guardian-pass">Şifre Üret</button>
                                 <button type="button" class="btn btn--outline btn--sm" data-copy-from="sg-guardian-pass">Kopyala</button>
                             </div>

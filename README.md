@@ -2,6 +2,10 @@
 
 12A Bilişim Teknolojileri 2026-2027 grup yazılım projesi kapsamında geliştirilen **Staj Takip Sistemi** sürümleri tek bir düzenli çatı altında toplanmıştır.
 
+## 28 Aralık 2026 · Sunum
+
+[Sunum akışı ve sekiz tasarım](sunum/) · [Çevrimdışı renk karşılaştırması](sunum/renkler/) · [Tasarım 4](https://tasarim4.stajtakipsistemi.com/) · [Tasarım 7](https://tasarim7.stajtakipsistemi.com/)
+
 ## Sürümler
 
 | Klasör | Sürüm | Açıklama |
@@ -10,8 +14,22 @@
 | [`versions/first/`](versions/first/) | FirstVersion | İlk tam sürüm (PHP 8.4 + SQLite, ilk mimari ve teslim dokümanları) |
 | [`versions/second/`](versions/second/) | SecondVersion | Önceki PHP/SQLite sürümü ve çok okullu hiyerarşik yapı |
 | [`versions/third/`](versions/third/) | ThirdVersion | V3 kaynak kodu, beş tasarım ve e-posta otomasyonu |
-| [`versions/fifth/2. Tasarım/`](versions/fifth/2.%20Tasar%C4%B1m/) | **FifthVersion** | [Tasarım 2](https://tasarim2.stajtakipsistemi.com/) · Açık ve koyu tema, okul ve sınıf yönetimi, veli–öğrenci bağlantıları, staj ve devamsızlık takibi |
+| [4. sürüm](versions/fourth/) | FourthVersion | Web, Android ve Windows istemci kaynakları |
+| [5. sürüm](versions/fifth/) | FifthVersion | Ortak uygulama, sekiz tasarım ve istemci kaynakları |
 | [`versions/desktop-admin/`](versions/desktop-admin/) | DesktopAdmin | Electron tabanlı masaüstü yönetici uygulaması |
+
+## Yerel deneme
+
+PHP 8.4, PDO SQLite ve mbstring bulunan bir bilgisayarda depo kökünden başlayın. Her tasarım kendi çalışma dizinini oluşturur. Aşağıdaki komutları boş bir yerel kopyada çalıştırın.
+
+```sh
+cd "versions/fifth/4. Tasarım"
+php bin/console.php migrate
+php bin/console.php seed-demo
+php -S 127.0.0.1:8080 -t public public/router.php
+```
+
+Tarayıcıda http://127.0.0.1:8080 adresini açın. Örnek giriş bilgilerini paylaşmayın. E-posta gönderimi ayrı yapılandırma gerektirir. Test paketi bulunan dizinlerde `php tests/run.php` komutunu kullanabilirsiniz.
 
 ## Güvenlik ve Gizlilik Notu
 

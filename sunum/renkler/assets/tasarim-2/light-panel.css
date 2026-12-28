@@ -1,0 +1,108 @@
+/* ThirdVersion / 4. Tasarım. Light surfaces only.
+   Keep the current controls, blue brand and shared layout in both themes. */
+@media screen {
+ html[data-theme=light] body.page-auth {
+   background-color:#f5f6fc;
+   & .login-cover {background-image:linear-gradient(0deg,#211e4d 0%,#211e4dc7 48%,#211e4d35 100%),none}
+   & .login-cover .cover-copy::before {background-color:#a99afa}
+ }
+ html[data-theme=light] body.page-app {
+   --paper:#f5f6fc;
+   --ink:#233449;
+   --navy:#192d45;
+   --muted:#4c6074;
+   --tree-bg:#f0effa;
+   --line:#c9d4df;
+   --panel-line:#dee0f0;
+   --shadow-card:0 2px 5px rgb(34 38 96 / 5%);
+   --edit-bg:#fffaf0;
+   --edit-border:#d3bd91;
+   --edit-ink:#75490e;
+   --archive-bg:#fff;
+   --archive-border:#d5c5ca;
+   --archive-ink:#903244;
+   background-color:var(--paper);
+   & .workspace-header {background-color:#fff;border-color:var(--panel-line)}
+   & .workspace-header .account__icon {background-color:#50647b}
+   & .workspace-header :is(.breadcrumbs__current,.workspace-header__title) {color:#203d5c;background:#eeedff;border-color:var(--panel-line)}
+   & #site-sidebar {background-color:#fefeff;border-color:var(--panel-line)}
+   & #site-sidebar :is(.masthead,.brand) {background-color:#fff}
+   & #site-sidebar .topnav__link:not([aria-current]):not(.topnav__link--section):not(:hover) {color:#455d76}
+   & #site-sidebar .topnav__link:focus-visible {outline-color:#175d9e}
+   & .tree-pane, & .tree-pane__header {background:var(--tree-bg);border-color:var(--panel-line)}
+   & .tree-drawer a[data-ancestor] {background:transparent;color:#314961;box-shadow:none}
+   & .tree-branch__toggle:hover {background:#dce5ef;color:#123b62}
+   & .tree-drawer a:hover, & .tree-pane__directory:hover, & #site-sidebar .topnav__link:hover {background:#ecebfc;color:#123b62}
+   & .tree-drawer :is(a,.tree-profile)[aria-current=page] {
+     background:#e2defb;color:#103f70;box-shadow:inset 3px 0 #443cc1;
+   }
+   & .topnav__link[aria-current=page] {background:#ecebfc;color:#103f70;box-shadow:inset 3px 0 #443cc1}
+   & .tree-drawer a[aria-current=page]:hover, & #site-sidebar .topnav__link[aria-current=page]:hover {background:#dbd7fa;color:#0e365e}
+   & .tree-drawer ul ul {border-color:#c7c6e3}
+   /* The current page has a marker. A parent section only has a tint. */
+   & .topnav__link--section:not([aria-current]) {color:#304961;background:#ecebfc;border-color:#dee0f0;box-shadow:none}
+   & .panel, & .kpi-card {background-color:#fff;border-color:var(--panel-line);box-shadow:var(--shadow-card)}
+   & .page-head__title, & .panel__title, & .schools-cover h1 {color:#182c43}
+   & .page-head__sub, & .cover-copy > p:not(.entity-label) {color:var(--muted)}
+   &.screen-school_detail .page-head {background:transparent;border-color:var(--panel-line);border-inline-start-color:#145da0}
+   &.screen-department_detail .page-head {background:#e8f1f7;border-color:#bfd2e0;border-inline-start-color:#426889}
+   &.screen-class_roster .page-head {background:transparent;border-color:var(--panel-line);border-inline-start-color:#b56a14}
+   &.screen-student_detail .profile-heading {background:linear-gradient(105deg,#e9e2fb,#f8f6fd);border-color:var(--panel-line);border-top-color:#443cc1}
+   & .profile-heading__icon {background:#5642b2}
+   & .profile-placement__workplace {background-color:#eeedff;border-color:var(--panel-line)}
+   & .profile-timeline__entry, & .guardian-children-list li {background-color:#faf9ff;border-color:var(--panel-line)}
+   & .profile-timeline::before {background-color:var(--panel-line)}
+   &.screen-guardian_profile .page-head {background:linear-gradient(105deg,#eeedff,#faf9ff)}
+   &:is(.screen-reports,.screen-monthly_report,.screen-audit,.screen-automations,.screen-automation_logs,.screen-notifications) .page-head {background:#faf9ff}
+   & .page-head .entity-label {box-shadow:none}
+   &.screen-department_detail .entity-label {color:#44596e;background:#fff;border-color:transparent}
+   & .page-head__actions .btn--outline:not([data-confirm-target]):not(.btn--edit):not(:hover) {color:#304760;border-color:#b5c3d2;background:#fff}
+   & .kpi-card .kpi-card__label {color:#42576b}
+   & .kpi-card .kpi-card__value {color:#1b334f}
+   & a.kpi-card:hover, & a.kpi-card[aria-current] {background:#f3f1ff}
+   & .kpi-card--total .metric-icon {background:#eeedff;color:#15588f}
+   & .kpi-card--placed .metric-icon {background-color:#e3f4ec}
+   & .kpi-card--waiting .metric-icon {background-color:#fff0df}
+   & .empty-state {background-color:#fafaff;border-color:#cdcee7}
+   & .area-card {border-color:var(--panel-line);border-top-color:#443cc1;box-shadow:none}
+   & .area-card dl {border-color:var(--panel-line);background:#faf9ff}
+   & .data-table thead th {color:#30445a;background:#f0f0fa;border-color:var(--panel-line)}
+   & .data-table tbody tr:nth-child(even) {background:#fafaff}
+   & .data-table tbody tr:is(:hover,:focus-within) {background:#f3f1ff}
+   & .data-table td {border-color:var(--panel-line)}
+   & :is(.table-wrap,.panel-toolbar) {border-color:var(--panel-line)}
+   & .search-box {border-color:#cad5e1}
+   & :is(.school-tabs,.department-tabs) {border-bottom-color:#b5c4d4}
+   & :is(.school-tabs,.department-tabs) .tab-bar__item {
+     background:#e1e8f0;color:#364b60;border-color:#c1cdd9;box-shadow:none;
+   }
+   & :is(.school-tabs,.department-tabs) .tab-bar__item:hover {background:#d2e0ef;color:#153f6c}
+   & :is(.school-tabs,.department-tabs) .tab-bar__item .tab-bar__count {background:#f5f7fa;color:#3c526a}
+   & :is(.school-tabs,.department-tabs) .tab-bar__item[aria-current=page] {
+     background:#fff;color:#104d84;border-color:#b5c4d4;box-shadow:inset 0 3px #145da0;
+   }
+   & :is(.school-tabs,.department-tabs) .tab-bar__item[aria-current=page] .tab-bar__count {background:#dfedff;color:#134a80}
+   & :is(.school-tabs,.department-tabs) + .panel, & .department-tabs + #placement-results > .panel {border-color:#b5c4d4}
+   & :is(.panel__head,.create-actions) .btn--primary[data-open-create]:not(.btn--edit), & #school-directory .record-link {
+     background:#145da0;color:#fff;border-color:#145da0;box-shadow:none
+   }
+   & :is(.panel__head,.create-actions) .btn--primary[data-open-create]:not(.btn--edit):hover, & #school-directory .record-link:hover {background:#0e477d;border-color:#0e477d}
+   & #school-directory-panel:has(.school-record) .directory-tools [data-open-create]:not(:hover),
+   & #placement-results:has([data-placement-active=waiting]) .panel__head [data-open-create]:not(:hover) {color:#214666;border-color:#9cabbc;background:#fff}
+   & .panel__head .btn--outline[data-open-create]:not(.btn--edit):not(:hover){background:white;border-color:#95adc4;color:#154e82}
+   & .area-actions > .btn--nav:not(:hover) {background:#eaf3fc;border-color:#aec7e1;color:#10487e}
+   & :is(.area-actions,.row-actions,.roster-actions) .btn--edit:not(:hover) {background:var(--edit-bg);border-color:var(--edit-border);color:var(--edit-ink)}
+   & .account form[action="/logout"] .btn:not(:hover) {color:#46586e;background:#fff;border-color:#b6c5d4}
+   & :is(.tab-bar__item,.btn,.tree-drawer a,.kpi-card):focus-visible {outline:3px solid #175d9e;outline-offset:2px;z-index:2}
+ }
+}
+/* Keep a physical connection with the panel only on single-line tabs. */
+@media screen and (min-width:761px) {
+ html[data-theme=light] .page-app :is(.department-tabs,.school-tabs) .tab-bar__item[aria-current=page] {position:relative;z-index:1}
+ html[data-theme=light] .page-app :is(.department-tabs,.school-tabs) .tab-bar__item[aria-current=page]::after {content:"";position:absolute;inset:auto 0 -2px;height:3px;background:white;pointer-events:none}
+ html[data-theme=light] .page-app .department-tabs + #placement-results > .panel {border-start-start-radius:0;border-start-end-radius:0;border-top-color:transparent}
+}
+@media screen and (max-width:760px), screen and (min-width:1080px) and (max-width:1299px) {
+ html[data-theme=light] body.page-app .department-tabs .tab-bar__item[aria-current=page] {background:#145da0;color:white;border-color:#145da0;box-shadow:none}
+ html[data-theme=light] body.page-app .department-tabs .tab-bar__item[aria-current=page]::after {content:none}
+}

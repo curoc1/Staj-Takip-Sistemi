@@ -21,7 +21,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PHP_BIN = os.environ.get("PHP_BIN", "php")
+PHP_BIN = "/home/Curocx/.local/opt/sts-php84/bin/php"
 
 
 class NoRedirectHandler(urllib.request.HTTPRedirectHandler):

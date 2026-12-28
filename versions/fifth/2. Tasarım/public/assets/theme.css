@@ -69,9 +69,9 @@ html[data-theme=dark] body.page-app {
  & :is(.tab-bar__item,.tab-bar__item[aria-current]) {border-color:transparent!important;border-radius:0!important;background:transparent!important;color:var(--muted)!important}
  & .tab-bar__item[aria-current] {color:#a1caff!important;box-shadow:inset 0 -3px #70afff!important}
  & :is(.tree-drawer a[aria-current],.topnav__link[aria-current],.topnav__link--section){background:#25374f!important;color:#c0ddff!important}
- & :is(.btn.btn--outline,.btn.btn--edit,button.btn[data-open-create],.workspace-back,.sidebar-toggle,.account .btn){box-shadow:none!important;border-color:#434a57!important;background:transparent!important;color:#d6dbe5!important}
+ & :is(.btn.btn--outline,button.btn[data-open-create]:where(:not(.btn--edit)),.workspace-back,.sidebar-toggle,.account .btn){box-shadow:none!important;border-color:#434a57!important;background:transparent!important;color:#d6dbe5!important}
  & :is(.row-actions,.area-actions,.account) form button.btn.btn--outline {color:#f99fa8!important;border-color:#654049!important;background:transparent!important}
- & :is(.area-card,.school-record){background:#21252c!important;border:1px solid #383e48!important}
+ & .area-card {background:#21252c!important;border:1px solid #383e48!important}
  & .area-card h3 a {color:#f3f6fa!important}
  & :is(.area-actions,.row-actions,.directory-record-actions) a.btn.btn--nav {background:#8bbfff!important;color:#0c213c!important;border-color:transparent!important;box-shadow:none!important}
  & .data-table th {background:#242831!important;color:#c8ced8!important}
@@ -92,11 +92,10 @@ html[data-theme=dark] body.page-app {
  & .kpi-card .metric-icon {color:#9eacbf!important}
  & .kpi-strip a.kpi-card:hover {background:#293446!important;outline:0}
  & :is(.btn.btn--edit,.btn.btn--outline,.account .btn,.btn--nav,.btn--link) {box-shadow:none!important}
- & :is(.row-actions,.area-actions,.roster-actions) .btn--edit {color:#f4d594!important;border-color:#695639!important;background:transparent!important}
  & :is(.row-actions,.area-actions,.roster-actions,.account) form button.btn.btn--outline {color:#ffb1bc!important;background:transparent!important;border-color:#744450!important}
  & .workspace-header .account #theme-toggle {color:#ffda84!important}
  & :is(.area-actions,.row-actions,.directory-record-actions) a.btn.btn--nav:hover {background:#1a5e9d!important;color:white!important}
- & :is(.btn--edit,.btn--outline,.tab-bar__item,.tree-drawer a):hover {background:#303947!important}
+ & :is(.btn--outline,.tab-bar__item,.tree-drawer a):hover {background:#303947!important}
  & :is(.data-table th,.data-table td) {border-color:#333b45!important}
  & .data-table tbody tr:hover {background:#223347!important}
  & .data-table tbody tr:nth-child(even):not(:hover) {background:#21252c!important}
@@ -107,17 +106,11 @@ html[data-theme=dark] body.page-app {
  & .tab-bar__item {border-radius:0!important}
  & .tab-bar__item[aria-current] {color:#96ccff!important}
  & .panel--danger-zone {border-color:#633849!important}
- & .panel__head .btn[data-open-create]:only-child, & .btn[data-open-create]:hover {background:#253649!important;border-color:#4c6581!important;color:#beddff!important}
+ & .panel__head .btn[data-open-create]:only-child:where(:not(.btn--edit)), & .btn[data-open-create]:hover:where(:not(.btn--edit)) {background:#253649!important;border-color:#4c6581!important;color:#beddff!important}
  & #school-directory-panel .directory-tools [data-open-create] {background:transparent!important;color:#cfe4fb!important;border-color:#465466!important}
  & .report-views a {background:#222931!important}
 }
-@media (max-width:760px){
- html[data-theme=dark] body.page-app {
-  & .department-tabs .tab-bar__item[aria-current] {background:#21364b!important}
- }
-}
 html[data-theme=dark] body.page-app {
- & #school-directory .school-record {background:#21252b!important;border:1px solid #343a43!important}
  & .school-record .school-identity {background:transparent!important}
  & .school-record .school-mark {border-color:#455268!important}
  & .panel-toolbar .search-box input.input,& .panel-toolbar .search-box input[type=search] {background:transparent!important}
@@ -127,12 +120,7 @@ html[data-theme=dark] body.page-app {
  & .tab-bar__item[aria-current] .tab-bar__count {color:#97ceff!important}
  & .profile-heading {background:transparent!important;box-shadow:none!important;border-color:transparent!important}
  & .area-card > header h3 a {color:#f3f6fa!important}
- & .record-counts dt {white-space:normal}
  & .tree-pane__header {background:transparent!important}
-}
-@media (max-width:760px){
- html[data-theme=dark] body.page-app .department-tabs .tab-bar__item {border-radius:6px!important;background:#1c2129!important}
- html[data-theme=dark] body.page-app .department-tabs .tab-bar__item[aria-current] {background:#213a55!important}
 }
 html[data-theme=dark] body.page-app {
  & :is(.automation-step,.automation-empty,.automation-preview__letter,.automation-log__summary div,.audit-footer,.audit-footer__button:not(.is-current),.automation-recipient,.automation-scope__list,.automation-rule) {background:#22262e!important;color:#e7edf6!important;border-color:#404958!important}
@@ -151,12 +139,12 @@ html[data-theme=dark] body.page-app {
  & .record-layout tr+tr {border-top:2px solid var(--line)}
  & .record-layout td {display:block;min-width:0;max-width:100%;padding:5px 0!important;border:none;text-align:left}
  & .record-layout td.col-actions {grid-column:1/-1;width:auto!important}
- & .record-layout .mobile-cell-label {display:block;margin:0 0 2px;color:var(--muted)!important;font-size:12px;font-weight:600;background:transparent!important}
+ & .record-layout .mobile-cell-label {display:block;margin:0 0 2px;color:var(--muted)!important;font-size:14px;font-weight:600;background:transparent!important}
  & .department-tabs {display:flex;flex-wrap:wrap;gap:6px}
- & .department-tabs .tab-bar__item {flex:1 0 96px;padding-inline:4px;font-size:13px;gap:4px;white-space:nowrap;min-height:44px}
+ & .department-tabs .tab-bar__item {flex:1 0 96px;min-width:max-content;padding-inline:4px;font-size:14px;gap:4px;white-space:nowrap;min-height:44px}
  & .kpi-card .metric-icon {display:none}
  & .kpi-card {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding-inline:4px}
- & .kpi-card__label {font-size:12px}
+ & .kpi-card__label {font-size:14px}
  }
 }
 
@@ -183,52 +171,6 @@ html[data-theme=dark] body.page-app {
 }
 
 @media screen {
- html[data-theme=light] body.page-app {
- --paper:#e5ecf5;--line:#b4c5da;--line-strong:#869fbc;
- background:#e5ecf5!important;
- & .tree-pane, & .tree-pane__header {background:#d7e4f3!important;border-color:#a6bcd5!important}
- & :is(.workspace-header,.site-header,.footer) {border-color:#adbed3!important}
- & .workspace-header .account__icon {background-color:#42658b!important}
- & :is(.panel,.kpi-card,.detail-card) {background-color:white!important;border:1px solid #adbed4!important;box-shadow:0 3px 7px #16375a10,0 1px 2px #16375a0d!important}
- & .kpi-card {border-top:3px solid #2368a9!important}
- & .kpi-card:nth-child(2) {border-top-color:#188070!important}
- & .kpi-card:nth-child(3) {border-top-color:#c37a16!important}
- & .schools-cover {border-bottom-color:#a8bcd4!important}
- & :is(.area-card,.tab-bar__item,.panel-toolbar,.data-table td,.data-table th,.guardian-children-list li) {border-color:#b4c6da!important}
- & :is(.data-table th,.area-card dl) {background-color:#eaf1f9!important}
- & .data-table tbody tr:nth-child(even) {background-color:#f4f7fb}
- & #school-directory-panel .panel-toolbar {border-bottom:0!important}
- & #school-directory .school-record {border:1px solid #adc3dc!important;background:#eff5fc!important;padding:18px!important;border-radius:11px;gap:18px}
- & #school-directory .school-record+.school-record {margin-top:12px}
- & #school-directory .record-link {background:#125898!important;color:white!important;border-color:#125898!important}
- & #school-directory .record-link:hover {background:#0b3c71!important}
- & #school-directory .record-counts {gap:12px}
- & #school-directory .record-counts dt {font-size:12px;line-height:1.4}
- & #school-directory .school-mark {background:white;border-color:#b3c7df}
- & #school-directory-panel .search-box input {border-color:#809aba!important}
-}
-@media (min-width:1500px){
- html[data-theme=light] #school-directory .school-record {grid-template-columns:minmax(220px,1fr) minmax(560px,56%) auto}
-}
-@media (min-width:721px) and (max-width:1499px){
- html[data-theme=light] #school-directory .school-record {grid-template-columns:1fr auto;display:grid}
- html[data-theme=light] #school-directory .record-counts {grid-column:1/-1;grid-row:2;border-top:1px solid #bfcee0;padding-top:12px}
-}
-@media (max-width:720px){
- html[data-theme=light] body.page-app #school-directory .school-record {padding:12px!important;gap:12px}
-}
-}
-@media screen {
- html[data-theme=light] body.page-app {
- & .tree-drawer a[data-ancestor] {background:#f5f9ff!important;color:#123f6c!important;box-shadow:inset 3px 0 #3774ac!important}
- & .tree-drawer a:hover, & .tree-branch__toggle:hover {background:#c0d6ef!important;color:#0d355e!important}
- & .tree-drawer ul ul {border-color:#93aecb!important}
- & .tree-drawer :is(a,.tree-profile)[aria-current=page], & .topnav__link[aria-current=page], & .tab-bar__item:is([aria-current=page],[aria-selected=true]) {background:#125494!important;color:white!important}
- & .tree-drawer a[aria-current=page]:hover, & .topnav__link[aria-current=page]:hover {background:#0e4277!important}
- & .tree-branch__toggle {border:1px solid #9bb6d1;background-color:#edf4fc}
- }
-}
-@media screen {
 @media (min-width:1080px) and (max-width:1299px) {
  html[data-theme=light] body.with-tree {
  & .record-layout {display:block;min-width:0;width:100%}
@@ -238,40 +180,22 @@ html[data-theme=dark] body.page-app {
  & .record-layout tr+tr {border-top:2px solid var(--line)}
  & .record-layout td {display:block;min-width:0;max-width:100%;padding:5px 0!important;border:none;text-align:left}
  & .record-layout td.col-actions {grid-column:1/-1;width:auto!important}
- & .record-layout .mobile-cell-label {display:block;margin:0 0 2px;color:var(--muted)!important;font-size:12px;font-weight:600;background:transparent!important}
+ & .record-layout .mobile-cell-label {display:block;margin:0 0 2px;color:var(--muted)!important;font-size:14px;font-weight:600;background:transparent!important}
  & .department-tabs {display:flex;flex-wrap:wrap;gap:6px}
- & .department-tabs .tab-bar__item {flex:1 0 96px;padding-inline:4px;font-size:13px;gap:4px;white-space:nowrap;min-height:44px}
+ & .department-tabs .tab-bar__item {flex:1 0 96px;min-width:max-content;padding-inline:4px;font-size:14px;gap:4px;white-space:nowrap;min-height:44px}
  & .kpi-card .metric-icon {display:none}
  & .kpi-card {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding-inline:4px}
- & .kpi-card__label {font-size:12px}
+ & .kpi-card__label {font-size:14px}
  }
-}
-}
-@media screen {
-@media (min-width:1500px){
- html[data-theme=dark] #school-directory .school-record {grid-template-columns:minmax(220px,1fr) minmax(560px,56%) auto}
-}
-@media (min-width:721px) and (max-width:1499px){
- html[data-theme=dark] #school-directory .school-record {grid-template-columns:1fr auto;display:grid}
- html[data-theme=dark] #school-directory .record-counts {grid-column:1/-1;grid-row:2;border-top:1px solid #414959;padding-top:12px}
-}
-@media (max-width:720px){
- html[data-theme=dark] body.page-app #school-directory .school-record {padding:12px!important;gap:12px}
 }
 }
 @media screen {
  html[data-theme=dark] body.page-app #main-content {
- & :is(.panel,.kpi-card,.detail-card) {border:1px solid #3e4959!important}
- & .kpi-card {background:#1d2026!important;border-top:3px solid #5897d9!important}
- & .kpi-card:nth-child(2){border-top-color:#48aa95!important}
- & .kpi-card:nth-child(3){border-top-color:#cc964b!important}
+ & :is(.panel,.kpi-card,.detail-card) {border-color:#3e4959!important}
+ & .kpi-card {background:#1d2026!important;border-top:1px solid #5897d9!important;box-shadow:inset 0 2px var(--edge,#5897d9)!important}
+ & .kpi-card:nth-child(2){--edge:#48aa95;border-top-color:#48aa95!important}
+ & .kpi-card:nth-child(3){--edge:#cc964b;border-top-color:#cc964b!important}
  & .page-head {background:#1d222b!important;border-color:#3e4959!important;border-left-color:#4d91d5!important}
- }
- html[data-theme=dark] body.page-app {
- & #school-directory .school-record {padding:18px!important;gap:18px;border-radius:11px}
- & #school-directory .school-record+.school-record {margin-top:12px}
- & #school-directory .record-counts {gap:12px}
- & #school-directory .record-counts dt {font-size:12px;line-height:1.4}
  }
  .page-app :is(.btn,.kpi-card,.tab-bar__item,.topnav__link):is(:hover,:active) {transform:none!important}
 }
@@ -279,11 +203,79 @@ html[data-theme=dark] body.page-app {
  html[data-theme] .page-app #theme-toggle:not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:7px;width:116px;padding-inline:8px}
  html[data-theme=light] .page-app #theme-toggle::after {content:"Koyu tema"}
 }
-@media screen and (max-width:720px){
- html[data-theme=dark] body.page-app #school-directory .school-record {padding:12px!important;gap:12px}
-}
 @media screen {
- html[data-theme=dark] body.page-app #school-directory-panel .panel-toolbar {border-bottom:0!important}
  html[data-theme=dark] body.page-app .area-card {border-top:3px solid #518ac0!important}
 }
 @media screen and (min-width:1400px){html[data-theme] .page-app #theme-toggle:not([hidden]){white-space:nowrap;width:122px}}
+
+/* Same warm edit cue on dialog launchers and links, even in dark tables. */
+@media screen {
+ html[data-theme=dark] body.page-app .btn.btn--edit {
+   background:#3a301c!important;
+   border-color:#92723a!important;
+   color:#ffda78!important;
+   box-shadow:none!important;
+ }
+ html[data-theme=dark] body.page-app .btn.btn--edit:is(:hover,:focus-visible) {
+   background:#513f1b!important;
+   border-color:#e6b94b!important;
+   color:#ffeaad!important;
+   filter:none;
+ }
+}
+
+/* Match the tab geometry in light mode. Only the selected page joins the panel. */
+@media screen {
+ html[data-theme=dark] body.page-app #main-content :is(.school-tabs,.department-tabs) {
+   border-bottom-color:#536784!important;
+   & .tab-bar__item {
+     position:relative;
+     background:#263142!important;
+     color:#e1eaf8!important;
+     border-color:#485a72!important;
+     border-radius:10px 10px 0 0!important;
+     box-shadow:none!important;
+   }
+   & .tab-bar__item:hover {background:#344964!important}
+   & .tab-bar__item .tab-bar__count {color:#f1f6ff!important;background:#40516a!important}
+   & .tab-bar__item[aria-current=page] {
+     background:#155794!important;
+     border-color:#75baff!important;
+     box-shadow:inset 0 3px #75baff!important;
+     color:#fff!important;
+   }
+   & .tab-bar__item[aria-current=page] .tab-bar__count {background:#f4f9ff!important;color:#103f71!important}
+   & .tab-bar__item[aria-current=page]:hover {background:#1964a7!important}
+   & .tab-bar__item:focus-visible {
+     z-index:2;
+     outline:2px solid white!important;
+     outline-offset:-5px!important;
+   }
+ }
+}
+@media screen and (min-width:761px) {
+ html[data-theme=dark] body.page-app #main-content :is(.school-tabs,.department-tabs) .tab-bar__item[aria-current=page]::after {
+   content:"";
+   position:absolute;
+   inset:auto 0 -2px;
+   height:3px;
+   background:inherit;
+   pointer-events:none;
+ }
+ html[data-theme=dark] body.page-app #main-content .department-tabs + #placement-results > .panel {
+   border-start-start-radius:0;
+   border-start-end-radius:0;
+   border-top-color:transparent!important;
+ }
+}
+@media screen and (max-width:760px), screen and (min-width:1080px) and (max-width:1299px) {
+ html[data-theme=dark] body.page-app #main-content .department-tabs .tab-bar__item {border-radius:8px!important}
+ html[data-theme=dark] body.page-app #main-content .department-tabs .tab-bar__item[aria-current=page]::after {content:none}
+}
+/* Leave room for long labels in a three-column mobile row. */
+@media screen and (max-width:360px) {
+ body.page-app.screen-department_detail #main-content .department-tabs .tab-bar__item {
+   min-width:max-content;
+   padding-inline:4px;
+ }
+}

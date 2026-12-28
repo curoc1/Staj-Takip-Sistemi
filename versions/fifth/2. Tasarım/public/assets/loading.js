@@ -1,4 +1,39 @@
 (() => {
+    // Initial HTML, deferred controls and the visible brand images load independently.
+    // Never make the page wait for hidden media or for a minimum animation duration.
+    const root = document.documentElement;
+    // Only direct entry and reload can show the opening placeholders.
+    // In-app links and form redirects leave the previous screen intact.
+    const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+    const fromApp = document.referrer.startsWith(location.origin + '/');
+    const opening = navigationType === 'reload' || (!fromApp && navigationType !== 'back_forward');
+    if (opening && document.readyState === 'loading') {
+        root.setAttribute('data-sts-opening', '');
+        const ready = () => {
+            root.removeAttribute('data-sts-opening');
+            clearTimeout(fallback);
+            window.removeEventListener('keydown', escape);
+        };
+        const escape = event => { if (event.key === 'Escape') ready(); };
+        const fallback = setTimeout(ready, 5000);
+        window.addEventListener('pagehide', ready, {once:true});
+        window.addEventListener('offline', ready, {once:true});
+        window.addEventListener('keydown', escape);
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!root.hasAttribute('data-sts-opening')) return;
+            const logos = [...document.querySelectorAll('.login-logo, .brand img')].filter(img => !img.complete);
+            if (!logos.length) return ready();
+            const finish = () => { if (logos.every(img => img.complete)) ready(); };
+            logos.forEach(img => {
+                img.addEventListener('load', finish, {once:true});
+                img.addEventListener('error', finish, {once:true});
+            });
+            setTimeout(ready, 1200);
+            finish();
+        }, {once:true});
+    }
+
+
     let pending;
 
     function pageBusy(busy) {
@@ -12,6 +47,7 @@
     function clear() {
         if (!pending) return;
         clearTimeout(pending.timer);
+        clearTimeout(pending.recover);
         pending.signal?.removeEventListener('abort', clear);
         pageBusy(false);
         if (pending.upload) {
@@ -33,6 +69,8 @@
             }
         }, upload ? 0 : 120);
         pending = {form, upload, timer, signal};
+        // A cancelled native request may leave the original page without an abort event.
+        if (!signal || !upload) pending.recover = setTimeout(clear, 10000);
         signal?.addEventListener('abort', clear, {once: true});
     }
 

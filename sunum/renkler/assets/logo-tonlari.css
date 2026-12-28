@@ -1,0 +1,4 @@
+html[data-palette="grafit"] #logo-sample { filter:grayscale(1) brightness(.77); }
+html[data-palette="orman"] #logo-sample { filter:grayscale(1) sepia(.7) saturate(2.2) hue-rotate(86deg) brightness(.78); }
+html[data-palette="murdum"] #logo-sample { filter:grayscale(1) sepia(.6) saturate(3) hue-rotate(225deg) brightness(.8); }
+html[data-palette="bakir"] #logo-sample { filter:grayscale(1) sepia(.85) saturate(1.7) hue-rotate(340deg) brightness(.8); }

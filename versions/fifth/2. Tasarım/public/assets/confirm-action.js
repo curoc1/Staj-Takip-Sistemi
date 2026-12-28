@@ -1,6 +1,6 @@
 'use strict';
 
-(() => {
+window.stsPage.register(view => {
     const dialog = document.getElementById('action-confirmation');
     if (!dialog?.showModal) return;
 
@@ -9,7 +9,7 @@
     let pending;
     let approved;
 
-    document.addEventListener('submit', event => {
+    view.on(document, 'submit', event => {
         const button = event.submitter;
         if (!button?.hasAttribute('data-confirm-target') || event.defaultPrevented || button === approved) return;
         event.preventDefault();
@@ -50,4 +50,4 @@
     for (const button of document.querySelectorAll('button[data-confirm-target]')) {
         button.disabled = false;
     }
-})();
+});

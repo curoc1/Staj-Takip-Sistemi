@@ -33,75 +33,96 @@ $homeUrl = ($actor['role'] ?? '') === 'admin' ? '/schools' : '/';
 ?>
 <!doctype html>
 <html lang="tr">
+<?php $inPlace = $actor !== null && ($_SERVER['HTTP_X_STS_VISIT'] ?? '') === '1'; ?>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <script src="/assets/theme.js?v=1"></script>
+    <?php if (!$inPlace): ?><script src="/assets/theme.js?v=1"></script><?php endif; ?>
     <title><?= $e($title) ?> — Staj Takip Sistemi</title>
+    <?php if (!$inPlace): ?>
     <link rel="icon" type="image/png" href="/assets/sts-logo-icon.png">
     <link rel="apple-touch-icon" href="/assets/sts-logo-icon.png">
     <style nonce="<?= $e($styleNonce) ?>">
-        :root { --skeleton-fill: linear-gradient(100deg, #dce7f4 30%, #f5f8fc 50%, #dce7f4 70%) 100% 0 / 250% 100% #dce7f4; }
-        @keyframes skeleton-sweep { from { background-position: 100% 0 } to { background-position: 0 0 } }
-        .entry-skeleton { display: none; }
+        @keyframes skeleton-sweep { from { background-position:100% 0 } to { background-position:0 0 } }
+        /* Opening palette and header geometry. */
         @media screen {
-            body:not(:has(#main-content :is(h1, h2, [role="alert"]))) > .entry-skeleton {
-                display: grid; gap: .85rem; position: absolute; top: 7rem; left: 5%; width: min(90%, 28rem); pointer-events: none;
+            :root {
+                --slot-color: #e4e9ed;
+                --slot-light: #f1f4f6;
+                --skeleton-fill: linear-gradient(105deg,var(--slot-color) 29%,var(--slot-light) 50%,var(--slot-color) 71%) 100% 0 / 240% 100% var(--slot-color);
             }
-            .entry-skeleton span { height: .9rem; border-radius: .35rem; background: var(--skeleton-fill); }
-            .entry-skeleton span:first-child { width: 65%; height: 1.8rem; }
-            .entry-skeleton span:last-child { width: 78%; }
-        }
-        @media screen and (min-width: 1080px) {
-            .page-app > .entry-skeleton { margin-left: var(--rail-width, 224px); }
-            .with-tree > .entry-skeleton { margin-left: calc(2 * var(--rail-width, 224px)); }
-            .page-auth > .entry-skeleton { left: 57%; top: 32vh; width: min(36%, 26rem); }
-        }
-        @media (prefers-reduced-motion: no-preference) {
-            :root { --skeleton-animation: skeleton-sweep 1.35s linear infinite; }
-            .entry-skeleton span { animation: var(--skeleton-animation); }
+            @supports (color:color-mix(in srgb, black, white)) {
+                :root {
+                    --slot-color:color-mix(in srgb,var(--sts58-accent,var(--teal,#53647a)) 12%,var(--surface,#fff));
+                    --slot-light:color-mix(in srgb,var(--sts58-accent,var(--teal,#53647a)) 4%,var(--surface,#fff));
+                }
+            }
+            html[data-theme="dark"] {
+                --slot-color:#2c3746; --slot-light:#384456;
+                --skeleton-fill:linear-gradient(105deg,var(--slot-color) 29%,var(--slot-light) 50%,var(--slot-color) 71%) 100% 0 / 240% 100% var(--slot-color);
+            }
+            @media (prefers-reduced-motion:no-preference) {
+                :root { --skeleton-animation:skeleton-sweep 1.55s linear infinite }
+            }
+            /* Keep room for the header buttons revealed by the deferred scripts. */
+            html[data-sts-opening] .page-app .workspace-header :is([data-open-navigation-settings], #theme-toggle)[hidden] {
+                display:inline-flex !important;
+                visibility:hidden;
+            }
+            @media (max-width:1079px) {
+                html[data-sts-opening] .page-app:not(.has-sidebar-toggle) > :is(#site-sidebar, #school-explorer) {
+                    display:none !important;
+                }
+                html[data-sts-opening] .page-app:not(.has-sidebar-toggle) .workspace-header .sidebar-toggle[hidden] {
+                    display:inline-flex !important;
+                    visibility:hidden;
+                }
+            }
+            html[data-sts-opening] #main-content > .container { visibility:hidden; pointer-events:none }
         }
     </style>
-    <script src="/assets/loading.js?v=1" async></script>
-    <?php if ($screen === 'student_detail'): ?>
-        <script src="/assets/profile-photo.js?v=2" defer></script>
+    <script src="/assets/loading.js?v=opening21" async fetchpriority="high"></script>
+    <script src="/assets/view.js?v=visit26f" defer></script>
+    <?php if ($actor !== null): ?>
+        <script src="/assets/profile-photo.js?v=visit26f" defer></script>
     <?php endif; ?>
-    <script src="/assets/confirm-action.js" defer></script>
-    <script src="/assets/create-dialog.js?v=3" defer></script>
-    <script src="/assets/app.js?v=14dec5b" defer></script>
-    <script src="/assets/sidebar.js?v=4" defer></script>
-    <script src="/assets/attendance.js" defer></script>
-    <script src="/assets/page-guide.js" defer></script>
-    <?php if (!empty($flash['remaining_seconds'])): ?>
-        <script src="/assets/mail-cooldown.js" defer></script>
+    <script src="/assets/confirm-action.js?v=visit26f" defer></script>
+    <script src="/assets/create-dialog.js?v=visit26f" defer></script>
+    <script src="/assets/app.js?v=visit26f" defer></script>
+    <script src="/assets/sidebar.js?v=visit26f" defer></script>
+    <script src="/assets/attendance.js?v=visit26f" defer></script>
+    <script src="/assets/page-guide.js?v=visit26f" defer></script>
+    <?php if ($actor !== null): ?>
+        <script src="/assets/mail-cooldown.js?v=visit26f" defer></script>
+        <script src="/assets/audit-live.js?v=visit26f" defer></script>
+        <script src="/assets/automation.js?v=visit26f" defer></script>
+        <script src="/assets/navigation.js?v=visit26f" defer></script>
     <?php endif; ?>
-    <?php if (in_array($screen, ['audit', 'automation_logs'], true)): ?>
-        <script src="/assets/audit-live.js?v=automation-main-2" defer></script>
     <?php endif; ?>
-    <?php if (in_array($screen, ['automations', 'automation_logs'], true)): ?>
-        <script src="/assets/automation.js?v=design4-recipients" defer></script>
-    <?php endif; ?>
+    <?php if ($actor === null): ?><link rel="preload" as="image" href="/assets/atolye.webp" fetchpriority="high"><?php endif; ?>
 </head>
-<body class="<?= $actor === null ? 'page-auth' : 'page-app screen-' . $e($screen) . ($showSchoolExplorer ? ' with-tree' : '') ?>"
+<body data-visit-version="visit26f" class="<?= $actor === null ? 'page-auth' : 'page-app screen-' . $e($screen) . ($showSchoolExplorer ? ' with-tree' : '') ?>"
     <?php if (($actor['role'] ?? null) === 'admin'): ?>
         data-navigation-scope="<?= $e($navigationScope) ?>" data-remember-branches="<?= $navigationPreferences['schools'] ? '1' : '0' ?>"
     <?php endif; ?>>
-    <!-- Body stylesheets let the small first-paint placeholder precede their render barrier. -->
-    <div class="entry-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
-    <link rel="stylesheet" href="/assets/app.css?v=design4-main-2">
-    <link rel="stylesheet" href="/assets/design-2.css?v=bilgi-2">
-    <link rel="stylesheet" href="/assets/design-4.css?v=school-tabs-2">
+    <?php if (!$inPlace): ?>
+    <link rel="stylesheet" href="/assets/app.css?v=text27b">
+    <link rel="stylesheet" href="/assets/design-2.css?v=text27b">
+    <link rel="stylesheet" href="/assets/design-4.css?v=slots21b">
     <link rel="stylesheet" href="/assets/account-mail.css">
-    <link rel="stylesheet" href="/assets/fifth-version.css?v=sts-blue-6">
-    <?php if (in_array($screen, ['audit', 'automation_logs'], true)): ?>
-        <link rel="stylesheet" href="/assets/audit-live.css?v=5-design2-r2">
+    <link rel="stylesheet" href="/assets/fifth-version.css?v=text27b">
+    <?php if ($actor !== null): ?>
+        <link rel="stylesheet" href="/assets/audit-live.css?v=text27b">
     <?php endif; ?>
-    <?php if (in_array($screen, ['automations', 'automation_logs'], true)): ?>
-        <link rel="stylesheet" href="/assets/automation.css?v=5-design2-r2">
+    <?php if ($actor !== null): ?>
+        <link rel="stylesheet" href="/assets/automation.css?v=text27b">
     <?php endif; ?>
-    <link rel="stylesheet" href="/assets/compact.css?v=4">
-    <link rel="stylesheet" href="/assets/qa-layout.css?v=sts-link-1">
-    <link rel="stylesheet" href="/assets/theme.css?v=stable19d">
+    <link rel="stylesheet" href="/assets/compact.css?v=text27b">
+    <link rel="stylesheet" href="/assets/qa-layout.css?v=text27b">
+    <link rel="stylesheet" href="/assets/sts-finish.css?v=d391056fd452">
+    <link rel="stylesheet" href="/assets/theme.css?v=text27b">
+    <link rel="stylesheet" href="/assets/light-panel.css?v=lavanta24a">
+    <?php endif; ?>
     <a href="#main-content"  class="skip-link">İçeriğe geç</a>
     <?php $themeButton = static function () { ?><button id="theme-toggle" type="button" class="btn btn--outline btn--sm no-print" hidden aria-label="Koyu temaya geç">
                         <svg aria-hidden="true" class="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>

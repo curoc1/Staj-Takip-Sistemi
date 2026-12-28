@@ -1,0 +1,15 @@
+**/runtime/
+**/evidence/
+**/.photo-venv/
+**/__pycache__/
+*.sqlite*
+*.db
+*.log
+*.pem
+*.key
+*.jks
+*.keystore
+.env*
+**/Api/
+**/*No AdminPassword/
+node_modules/

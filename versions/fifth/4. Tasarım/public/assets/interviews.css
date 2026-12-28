@@ -1,0 +1,146 @@
+.iv-panel {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--v-border, var(--line));
+    border-radius: .75rem;
+    background: var(--v-surface, var(--surface));
+    color: var(--v-ink, var(--ink));
+    font-size: max(14px, .875rem);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    scroll-margin-block-start: 1rem;
+}
+
+.iv-panel h2,
+.iv-panel h3,
+.iv-panel h4,
+.iv-panel p {
+    margin: 0;
+}
+
+.iv-panel h2 {
+    font-size: 1.25rem;
+}
+
+.iv-panel h3,
+.iv-panel h4 {
+    font-size: max(14px, 1rem);
+}
+
+.iv-form,
+.iv-group,
+.iv-list,
+.iv-entry,
+.iv-field {
+    display: grid;
+    min-width: 0;
+}
+
+.iv-form,
+.iv-list {
+    gap: .75rem;
+}
+
+.iv-group,
+.iv-entry {
+    gap: .5rem;
+}
+
+.iv-field {
+    gap: .25rem;
+}
+
+.iv-fields,
+.iv-result-form {
+    display: grid;
+    align-items: end;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: .75rem;
+}
+
+.iv-result-form {
+    max-inline-size: 30rem;
+}
+
+.iv-control {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: .5rem .75rem;
+    border: 1px solid var(--v-muted, var(--muted));
+    border-radius: .5rem;
+    background: var(--v-surface, var(--surface));
+    color: var(--v-ink, var(--ink));
+    font: inherit;
+    font-size: max(16px, 1rem);
+}
+
+.iv-note-input {
+    resize: vertical;
+}
+
+.iv-panel .iv-button {
+    justify-self: start;
+    min-height: 44px;
+    max-inline-size: 100%;
+    font-size: max(14px, .875rem);
+    white-space: normal;
+}
+
+.iv-help,
+.iv-meta {
+    color: var(--v-muted, var(--muted));
+}
+
+.iv-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.iv-entry {
+    padding: .75rem;
+    border: 1px solid var(--v-border, var(--line));
+    border-radius: .5rem;
+    background: var(--v-soft, var(--surface-subtle));
+}
+
+.iv-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .75rem;
+}
+
+.iv-meta strong {
+    color: var(--v-ink, var(--ink));
+}
+
+.iv-entry-note {
+    white-space: pre-wrap;
+}
+
+.iv-summary,
+.iv-next {
+    min-height: 44px;
+    padding-block: .625rem;
+    color: var(--v-ink, var(--ink));
+    text-decoration: underline;
+}
+
+.iv-next {
+    justify-self: start;
+}
+
+.iv-summary {
+    width: fit-content;
+    max-width: 100%;
+    cursor: pointer;
+}
+
+.iv-panel :is(.iv-control, .iv-button, .iv-summary, .iv-next):focus-visible {
+    outline: 2px solid var(--v-accent, var(--teal));
+    outline-offset: 3px;
+}

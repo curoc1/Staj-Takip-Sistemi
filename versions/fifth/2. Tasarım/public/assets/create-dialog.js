@@ -1,6 +1,6 @@
 'use strict';
 
-(() => {
+window.stsPage.register(view => {
     const scrollKey = 'sts-create-dialog-scroll';
     const archived = new URLSearchParams(location.search).get('archived') === '1';
 
@@ -10,9 +10,9 @@
         const saved = JSON.parse(sessionStorage.getItem(scrollKey) || 'null');
         sessionStorage.removeItem(scrollKey);
         const navigation = performance.getEntriesByType('navigation')[0];
-        if (navigation?.redirectCount && saved?.path === location.pathname) {
+        if ((!view.initial || navigation?.redirectCount) && saved?.path === location.pathname) {
             restoredTop = saved.top;
-            window.addEventListener('pageshow', () => window.scrollTo(0, saved.top), { once: true });
+            if (view.initial) view.on(window, 'pageshow', () => window.scrollTo(0, saved.top), { once: true });
         }
     } catch {
         // The form still submits when browser storage is unavailable.
@@ -105,4 +105,4 @@
             if (restoredTop !== null) openingTop = restoredTop;
         }
     }
-})();
+});

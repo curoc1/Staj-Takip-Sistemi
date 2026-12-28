@@ -22,11 +22,12 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PHP_BIN = os.environ.get("PHP_BIN", "php")
+PHP_BIN = "/home/Curocx/.local/opt/sts-php84/bin/php"
 SCREENSHOT_DIR = ROOT / "evidence" / "screenshots"
 
 PLAYWRIGHT_NODE_PATHS = [
-    str(ROOT / "node_modules"), *filter(None, os.environ.get("NODE_PATH", "").split(os.pathsep)),
+    "/home/Curocx/.local/lib/node_modules/@playwright/cli/node_modules",
+    "/home/Curocx/Astra deneme/node_modules",
 ]
 
 
@@ -39,16 +40,16 @@ def find_playwright_node_path() -> str:
 
 def find_chromium_executable() -> str:
     patterns = [
-        f"{Path.home()}/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell",
-        f"{Path.home()}/.cache/ms-playwright/chromium-*/chrome-linux64/chrome",
-        f"{Path.home()}/.cache/ms-playwright/chromium-*/chrome-linux/chrome",
+        "/home/Curocx/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell",
+        "/home/Curocx/.cache/ms-playwright/chromium-*/chrome-linux64/chrome",
+        "/home/Curocx/.cache/ms-playwright/chromium-*/chrome-linux/chrome",
     ]
     for pat in patterns:
         matches = sorted(glob.glob(pat), reverse=True)
         for m in matches:
             if os.access(m, os.X_OK):
                 return m
-    raise RuntimeError("Cached Chromium executable not found in ~/.cache/ms-playwright.")
+    raise RuntimeError("Cached Chromium executable not found in /home/Curocx/.cache/ms-playwright.")
 
 
 def pick_free_port() -> int:
@@ -249,9 +250,12 @@ const { chromium } = require('playwright');
                 if (tabs.length !== count) throw new Error('Wrong school tab count');
                 tabs.forEach((tab, i) => {
                     const box = tab.getBoundingClientRect();
-                    const edge = panel.left + i * panel.width / count;
-                    if (Math.abs(box.left - edge) > 1 || Math.abs(box.width - panel.width / count) > 1 ||
-                        tab.scrollWidth > tab.clientWidth) {
+                    const columns = innerWidth <= 420 ? 2 : count;
+                    const gap = innerWidth <= 420 ? 4 : 0;
+                    const cell = (panel.width - gap * (columns - 1)) / columns;
+                    const edge = panel.left + (i % columns) * (cell + gap);
+                    if (parseFloat(getComputedStyle(tab).fontSize) < 14 || Math.abs(box.left - edge) > 1 ||
+                        Math.abs(box.width - cell) > 1 || tab.scrollWidth > tab.clientWidth) {
                         throw new Error(`School tab "${tab.textContent.trim()}" does not fit its column at ${innerWidth}px`);
                     }
                 });
@@ -444,6 +448,9 @@ const { chromium } = require('playwright');
         const departmentToggle = departmentBranch.locator('.tree-branch__toggle');
         const classLink = explorer.locator('a[href="/classes/1"]');
         const assertIndex = async () => {
+            await page.waitForURL(u => u.pathname === '/schools');
+            await page.locator('body.screen-schools #school-explorer[data-index-defaults]').waitFor();
+            await departmentLink.waitFor({state: 'visible'});
             if (!(await departmentLink.isVisible()) || await classLink.isVisible()) {
                 throw new Error('School index must open schools and collapse departments');
             }
@@ -466,11 +473,16 @@ const { chromium } = require('playwright');
         await page.waitForURL(u => u.pathname === '/departments/1');
         if (await departmentLink.getAttribute('aria-current') !== 'page' ||
             await schoolLink.getAttribute('data-ancestor') === null) throw new Error('Wrong department ancestry');
-        const activeBackground = await departmentLink.evaluate(el => getComputedStyle(el).backgroundImage);
+        await page.mouse.move(0, 0);
+        const currentFill = () => departmentLink.evaluate(async el => {
+            getComputedStyle(el).backgroundColor;
+            await Promise.all(el.getAnimations().map(a => a.finished.catch(() => {})));
+            return getComputedStyle(el).backgroundColor;
+        });
+        const activeBackground = await currentFill();
         await departmentLink.hover();
-        if (!activeBackground.startsWith('linear-gradient') ||
-            activeBackground === await departmentLink.evaluate(el => getComputedStyle(el).backgroundImage)) {
-            throw new Error('Current department needs a gradient and distinct hover');
+        if (activeBackground === 'rgba(0, 0, 0, 0)' || activeBackground === await currentFill()) {
+            throw new Error('Current department needs a visible fill and distinct hover');
         }
         await classLink.click();
         await page.waitForURL(u => u.pathname === '/classes/1');
@@ -484,6 +496,7 @@ const { chromium } = require('playwright');
         await departmentToggle.click();
         await classLink.waitFor();
         await departmentLink.click();
+        await page.waitForURL(u => u.pathname === '/departments/1');
         await page.goBack();
         await assertIndex();
         await page.goto(baseUrl + '/');
@@ -498,12 +511,21 @@ const { chromium } = require('playwright');
 
         // 4. Screen 3: /departments/1 Tabs (classes, teachers, workplaces, guardians)
         const teacherTab = page.locator('.department-tabs a[href*="tab=teachers"]');
-        await slowNavigation(page, url => url.searchParams.get('tab') === 'teachers',
-            () => teacherTab.click(), '.panel__title');
+        await page.evaluate(() => { window.stsTest = {sidebar: document.getElementById('site-sidebar'), main: document.querySelector('main')}; });
+        await withSlowRequest(page, url => url.searchParams.get('tab') === 'teachers',
+            () => teacherTab.click(), async () => {
+                await page.locator('body[data-visiting] main[aria-busy="true"]').waitFor();
+                if (!await page.evaluate(() => getComputedStyle(document.querySelector('.panel__title'),'::after').content === 'none'))
+                    throw new Error('A slow tab hides existing text');
+            });
         await page.waitForURL(u => u.searchParams.get('tab') === 'teachers');
+        await teacherTab.locator('xpath=self::*[@aria-current="page"]').waitFor();
         await page.goBack();
-        if (await page.locator('main[aria-busy="true"]').count()) throw new Error('Back kept pending content');
-        results.checks.push({name: 'Slow native tab and history', ok: true, detail: 'content shapes preserve the shell'});
+        await page.locator('.department-tabs a[aria-current=page][href*="tab=classes"]').waitFor();
+        if (!await page.evaluate(() => window.stsTest?.main === document.querySelector('main') &&
+            window.stsTest.sidebar === document.getElementById('site-sidebar') && !document.querySelector('main[aria-busy=true]')))
+            throw new Error('Navigation reloaded the document or kept a stale loading state');
+        results.checks.push({name: 'Slow tab and history', ok: true, detail: 'Same document, old content visible, selection restored'});
 
         for (const tab of ['students', 'teachers', 'workplaces', 'guardians', 'classes']) {
             labelRef.current = `/departments/1?tab=${tab}`;
@@ -511,7 +533,15 @@ const { chromium } = require('playwright');
             await checkBothViewports(page, `/departments/1?tab=${tab}`, `Screen 3 /departments/1?tab=${tab}`, shot, null, async (p) => {
                 const active = p.locator('.department-tabs a[aria-current="page"]');
                 if (!(await active.getAttribute('href')).endsWith(`tab=${tab}`) ||
-                    !(await active.evaluate(el => getComputedStyle(el).backgroundImage.startsWith('linear-gradient')))) {
+                    !(await active.evaluate(el => {
+                        const other = el.parentElement.querySelector('a:not([aria-current])');
+                        const selected = getComputedStyle(el);
+                        const passive = getComputedStyle(other);
+                        return el.parentElement.querySelectorAll('a[aria-current="page"]').length === 1 &&
+                            selected.backgroundColor !== passive.backgroundColor &&
+                            getComputedStyle(el.querySelector('.tab-bar__count')).backgroundColor !==
+                                getComputedStyle(other.querySelector('.tab-bar__count')).backgroundColor;
+                    }))) {
                     throw new Error('Department tab lacks the current state');
                 }
             });
@@ -568,7 +598,7 @@ const { chromium } = require('playwright');
             if (id === 'workplace') await dialog.locator('#wp-quota').fill('7');
             const failedPost = page.waitForResponse(r => r.request().method() === 'POST' && r.url().endsWith('/create'));
             await save.click();
-            if ((await failedPost).status() !== 303) throw new Error('Expected validation redirect');
+            if ((await failedPost).status() !== 200 || (await (await failedPost).json()).location !== url || (await failedPost).request().resourceType() !== 'fetch') throw new Error('Expected validation redirect');
             await dialog.locator('[data-form-error]').waitFor();
             await page.waitForLoadState('load');
             if (!(await dialog.locator('[data-form-error]').evaluate(el => el === document.activeElement)) ||
@@ -586,7 +616,7 @@ const { chromium } = require('playwright');
             await input.fill(successName);
             const successfulPost = page.waitForResponse(r => r.request().method() === 'POST' && r.url().endsWith('/create'));
             await save.click();
-            if ((await successfulPost).status() !== 303) throw new Error('Expected success redirect');
+            if ((await successfulPost).status() !== 200 || (await (await successfulPost).json()).location !== url || (await successfulPost).request().resourceType() !== 'fetch') throw new Error('Expected success redirect');
             const records = page.locator(id === 'workplace' ? 'main table tbody tr td:first-child strong' : 'main .area-card h3 a');
             await records.filter({hasText: successName}).waitFor();
             await page.waitForLoadState('load');
@@ -640,7 +670,7 @@ const { chromium } = require('playwright');
             await editor.getByRole('button', {name: 'Vazgeç'}).click();
             await editor.waitFor({state: 'hidden'});
             if (!(await second.evaluate(el => el === document.activeElement)) ||
-                await page.evaluate(() => scrollY) !== top) throw new Error('Vazgeç lost the selected record');
+                await page.evaluate(() => scrollY) !== top) throw new Error('Vazgeç lost the selected record '+type+' '+top+' / '+await page.evaluate(() => scrollY)+' focused='+await second.evaluate(el=>el===document.activeElement));
             await second.click();
             if (await field.inputValue() !== original || await error.count()) throw new Error('Cancelled retry persisted');
             // Change a secondary field so subsequent fixtures retain their record names and ordering.
@@ -1140,13 +1170,13 @@ const { chromium } = require('playwright');
         await page.waitForFunction(key => JSON.parse(sessionStorage.getItem('sts-design2-school-branches'))?.branches.includes(key), branchKey);
         for (const width of [1080, 1280, 1440]) {
             await page.setViewportSize({width, height: 900});
-            await assertNoOverflow(page, 'Equal sidebars on department', `${width}x900`);
+            await assertNoOverflow(page, 'Main navigation and school explorer on department', `${width}x900`);
             const rails = await page.evaluate(() => {
                 const main = document.getElementById('site-sidebar');
                 const tree = document.getElementById('school-explorer');
                 return [main.offsetWidth, tree.offsetWidth, tree.offsetLeft, main.scrollWidth, main.clientWidth, tree.scrollWidth, tree.clientWidth];
             });
-            if (rails[0] !== 214 || rails[1] !== rails[0] || rails[2] !== rails[0] || rails[3] > rails[4] || rails[5] > rails[6]) {
+            if (rails[0] !== 194 || rails[1] !== 214 || rails[2] !== rails[0] || rails[3] > rails[4] || rails[5] > rails[6]) {
                 throw new Error(`Invalid sidebar geometry at ${width}: ${rails}`);
             }
         }
@@ -1159,6 +1189,7 @@ const { chromium } = require('playwright');
 
         await auditLink.click();
         const auditResults = page.locator('[data-audit-results]');
+        await auditResults.waitFor({state: 'visible'});
         await page.evaluate(() => { document.body.dataset.auditTest = 'same-document'; });
         await page.getByRole('link', {name: 'Sayfa başına 20 kayıt'}).click();
         await page.waitForURL(u => u.searchParams.get('per_page') === '20');
@@ -1210,7 +1241,7 @@ const { chromium } = require('playwright');
         await schoolsLink.click();
         await page.waitForURL(u => u.pathname === '/schools');
         await page.setViewportSize({width: 390, height: 844});
-        const schoolToggle = page.getByRole('button', {name: 'Okullar', exact: true});
+        const schoolToggle = page.getByRole('button', {name: 'Sınıflar', exact: true});
         await schoolToggle.click();
         await explorer.waitFor();
         const schoolDrawer = page.locator('#school-explorer');
@@ -1235,7 +1266,7 @@ const { chromium } = require('playwright');
             !(await prefs.getByRole('switch', {name: /Denetim/}).isChecked())) {
             throw new Error('Navigation preferences survived logout');
         }
-        results.checks.push({name: 'Admin navigation preferences and explorer', ok: true, detail: 'Equal rails, restored paths and branches, filters, settings reset, mobile drawer and logout'});
+        results.checks.push({name: 'Admin navigation preferences and explorer', ok: true, detail: '194px navigation and 214px explorer, restored paths and branches, filters, settings reset, mobile drawer and logout'});
         await page.setViewportSize({width: 1440, height: 900});
         await checkBothViewports(page, '/notifications', 'Notification summaries', '14_notifications.png', null, async p => {
             const row = p.locator('.inbox-entry').filter({hasText: 'Devam kaydı'}).first();
@@ -1321,7 +1352,10 @@ const { chromium } = require('playwright');
         await rule.getByRole('button', {name: 'Etkinleştir'}).click();
         await rule.getByRole('button', {name: 'Duraklat'}).waitFor();
         await rule.getByRole('button', {name: 'Duraklat'}).click();
+        await rule.getByRole('button', {name:'Etkinleştir'}).waitFor();
         await rule.getByRole('link', {name: 'Düzenle'}).click();
+        await page.waitForURL(u => u.searchParams.has('edit') && u.hash === '#rule-editor');
+        await page.locator('#rule-editor').waitFor();
         if (await page.locator('[data-scope-list="class"] input:checked').count() !== 2) throw new Error('Class scope was lost on edit');
         await expectCount(7);
         await rule.getByText(/7 kayıtlı kişi — Seçim Testi 01/).waitFor();

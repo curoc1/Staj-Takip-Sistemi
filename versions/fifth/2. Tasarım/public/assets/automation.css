@@ -9,7 +9,7 @@
 .automation-scope > small, .automation-step__hint { color: var(--muted); }
 .automation-step__hint { font-size: .875rem; margin: 0 0 10px; }
 .automation-scope__list { min-width: 0; margin: 0; padding: 8px; border: 1px solid var(--line); border-radius: 9px; }
-.automation-scope__list legend { font-size: .8125rem; }
+.automation-scope__list legend { font-size: max(14px, .875rem); }
 .automation-scope__choice { display: flex; align-items: start; gap: 8px; padding: 7px; border-radius: 5px; cursor: pointer; }
 .automation-scope__choice:hover, .automation-scope__choice:focus-within { background: var(--mint); }
 .automation-scope__choice input { flex: none; accent-color: var(--teal); }
@@ -26,7 +26,7 @@
 .automation-preview > p, .automation-empty p, .automation-rule p { color: var(--muted); margin: 4px 0; }
 .automation-preview dl { margin-block: 14px; }
 .automation-preview dl > div { padding: 8px 0; border-bottom: 1px solid var(--line); }
-.automation-preview dt { color: var(--muted); font-size: .8125rem; }
+.automation-preview dt { color: var(--muted); font-size: max(14px, .875rem); }
 .automation-preview dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 .automation-preview__letter, .automation-empty { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 10px; }
 .automation-preview__letter p { margin: 0 0 10px; overflow-wrap: anywhere; }
@@ -55,7 +55,7 @@
     border-top: 1px solid var(--line);
 }
 .automation-recent__list strong, .automation-recent__list small { display: block; overflow-wrap: anywhere; }
-.automation-recent__list small, .automation-recent__list time { color: var(--muted); font-size: .8125rem; }
+.automation-recent__list small, .automation-recent__list time { color: var(--muted); font-size: max(14px, .875rem); }
 .automation-log__summary {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -69,7 +69,7 @@
     border-radius: 10px;
     background: var(--paper);
 }
-.automation-log__summary dt { font-size: .8125rem; color: var(--muted); }
+.automation-log__summary dt { font-size: max(14px, .875rem); color: var(--muted); }
 .automation-log__summary dd { margin: 3px 0 0; font-weight: 700; font-size: 1.12rem; font-variant-numeric: tabular-nums; }
 .automation-log__table td { overflow-wrap: anywhere; vertical-align: top; }
 .automation-log__table .cell-sub { margin-top: 4px; }
@@ -136,7 +136,7 @@
     background: var(--mint);
     color: var(--teal-hover);
     font: inherit;
-    font-size: .8125rem;
+    font-size: max(14px, .875rem);
     text-align: left;
     overflow-wrap: anywhere;
     cursor: pointer;

@@ -1,0 +1,976 @@
+/*
+ * STS 6. Tasarım — Krem / Bal / Tarçın
+ * Temel: FifthVersion/2. Tasarım. Mevcut TÜM CSS dosyalarından sonra yükleyin.
+ * Kapsam: varsayılan HTML + açık tema; html:not([data-theme=dark]).
+ * Sadece renk/boya: ölçü, font, konum, içerik, grid, sidebar yapısı değişmez.
+ * Gölge/odak kalınlıkları ve giriş fotoğrafının yerleşimi kaynaktan korunur.
+ * Logo filtresi yalnız özgün STS dosyalarını hedefler; öğrenci fotoğraflarına uygulanmaz.
+ */
+@media screen {
+html:not([data-theme=dark]),
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) {
+  --sts58-accent: #8A4B27;
+  --sts58-hover: #66351B;
+  --sts58-bg: #FAF7EF;
+  --sts58-surface: #FFFEFA;
+  --sts58-soft: #FFFBF3;
+  --sts58-tree: #FCF5E8;
+  --sts58-active: #F8E3B8;
+  --sts58-ink: #382A1C;
+  --sts58-muted: #6F5C47;
+  --sts58-border: #DED2BC;
+  --sts58-strong: #938067;
+  --sts58-rail: #F5EBDD;
+  --sts58-white: #FFFFFF;
+  --sts58-logo-filter: grayscale(1) sepia(.85) saturate(1.7) hue-rotate(340deg) brightness(.8);
+  --sts58-rail-ink: #473021;
+  --sts58-rail-muted: #6B5338;
+  --sts58-rail-hover: #EAD8B9;
+  --sts58-rail-selected: #6E3D22;
+  --sts58-rail-on-selected: #FFFFFF;
+  --sts58-tree-head: #EEDAB4;
+  --sts58-selected: #F1C96D;
+  --sts58-on-selected: #4B2D12;
+  --sts58-profile-end: #FFFBF2;
+  --sts58-signal: #D5A435;
+  --sts58-success: #215A40;
+  --sts58-success-bg: #E6F3EB;
+  --sts58-warning: #77500F;
+  --sts58-warning-bg: #FFF3D6;
+  --sts58-danger: #982D3D;
+  --sts58-danger-hover: #75202F;
+  --sts58-danger-bg: #FCE8EC;
+  --sts58-info: #24526B;
+  --sts58-info-bg: #E6F1F7;
+  --sts58-neutral: #4D5961;
+  --sts58-neutral-bg: #EEF1F3;
+  --sts58-review: #66408B;
+  --sts58-review-bg: #F2EAF9;
+  --sts58-edit: #79531C;
+  --sts58-edit-bg: #FFF2D7;
+  --sts58-assign: #275E66;
+  --sts58-assign-bg: #E8F3F4;
+  --sts58-disabled: #53605A;
+  --sts58-disabled-bg: #E9EDEA;
+  --sts58-login-ink: #FFFFFF;
+  --sts58-login-muted: #E9F0EA;
+  --sts58-login-cover: #52301B;
+  --sts58-login-cover-rgb: 82 48 27;
+  --sts58-selected-hover: #E8BB55;
+  --paper: var(--sts58-bg);
+  --surface: var(--sts58-surface);
+  --surface-subtle: var(--sts58-soft);
+  --ink: var(--sts58-ink);
+  --navy: var(--sts58-ink);
+  --muted: var(--sts58-muted);
+  --line: var(--sts58-border);
+  --panel-line: var(--sts58-border);
+  --line-strong: var(--sts58-strong);
+  --teal: var(--sts58-accent);
+  --teal-hover: var(--sts58-hover);
+  --mint: var(--sts58-active);
+  --rail: var(--sts58-rail);
+  --rail-active: var(--sts58-rail-hover);
+  --tree-bg: var(--sts58-tree);
+  --launcher-bg: var(--sts58-accent);
+  --launcher-hover: var(--sts58-hover);
+  --launcher-sec-bg: var(--sts58-surface);
+  --launcher-sec-border: var(--sts58-strong);
+  --nav-btn-bg: var(--sts58-surface);
+  --nav-btn-border: var(--sts58-strong);
+  --nav-btn-ink: var(--sts58-accent);
+  --nav-btn-hover: var(--sts58-soft);
+  --edit-bg: var(--sts58-surface);
+  --edit-border: var(--sts58-edit);
+  --edit-ink: var(--sts58-edit);
+  --edit-hover: var(--sts58-edit-bg);
+  --assign-bg: var(--sts58-surface);
+  --assign-border: var(--sts58-assign);
+  --assign-ink: var(--sts58-assign);
+  --assign-hover: var(--sts58-assign-bg);
+  --archive-bg: var(--sts58-surface);
+  --archive-border: var(--sts58-danger);
+  --archive-ink: var(--sts58-danger);
+  --archive-hover: var(--sts58-danger-bg);
+  --danger-bg: var(--sts58-danger);
+  --danger-hover: var(--sts58-danger-hover);
+  --amber: var(--sts58-warning);
+  --red: var(--sts58-danger);
+}
+
+/* 01 · Temel yüzeyler, metin ve listeler */
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) {
+  background-color: var(--sts58-bg) !important;
+  color: var(--sts58-ink) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) a {
+  color: var(--sts58-accent) !important;
+  text-decoration-color: currentColor !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) a:hover {
+  color: var(--sts58-hover) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) h1 ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) h2 ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) h3 ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) h4 ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .page-head__title ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .panel__title ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .school-name ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .school-identity h2 ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .area-card h3 a ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .kpi-card__value {
+  color: var(--sts58-ink) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) small ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .muted-text ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .page-head__sub ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .cover-copy > p ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .field__hint ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .disclosure-help ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .filter-status ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .account small ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .kpi-card__label ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-facts dt ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-timeline__head p {
+  color: var(--sts58-muted) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .workspace-header ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .footer ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .panel ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .area-card ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .kpi-card ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .school-record ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .school-identity ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .record-counts ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .detail-card ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .table-wrap ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-section-links ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .create-dialog ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .navigation-settings ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .auth-card ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .fieldset ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .page-guide ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .page-guide__popover {
+  background-color: var(--sts58-surface) !important;
+  color: var(--sts58-ink) !important;
+  border-color: var(--sts58-border) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .page-head ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .schools-cover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .overview-intro {
+  background-color: var(--sts58-soft) !important;
+  color: var(--sts58-ink) !important;
+  border-color: var(--sts58-border) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .schools-cover {
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .schools-cover .cover-copy h1 ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .scope-summary strong {
+  color: var(--sts58-ink) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .scope-summary ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .scope-summary span {
+  color: var(--sts58-muted) !important;
+  border-color: var(--sts58-border) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .scope-summary span ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .page-head .entity-label {
+  background-color: var(--sts58-surface) !important;
+  color: var(--sts58-accent) !important;
+  border-color: var(--sts58-border) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .area-card {
+  border-top-color: var(--sts58-accent) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .area-card dl ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .record-counts ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .school-record__meta ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .empty-state ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .siblings-box ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-timeline__entry ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .guardian-children-list li {
+  background-color: var(--sts58-soft) !important;
+  color: var(--sts58-ink) !important;
+  border-color: var(--sts58-border) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .data-table ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .data-table tbody tr {
+  background-color: var(--sts58-surface) !important;
+  color: var(--sts58-ink) !important;
+  border-color: var(--sts58-border) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .data-table thead th {
+  background-color: var(--sts58-tree-head) !important;
+  color: var(--sts58-ink) !important;
+  border-color: var(--sts58-border) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .data-table td {
+  border-color: var(--sts58-border) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .data-table tbody tr:nth-child(even) {
+  background-color: var(--sts58-soft) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .data-table tbody tr:hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .data-table tbody tr:focus-within {
+  background-color: var(--sts58-active) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .table-link ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .record-link ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .chip-link {
+  color: var(--sts58-accent) !important;
+  border-color: var(--sts58-border) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .table-link:hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .record-link:hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .chip-link:hover {
+  color: var(--sts58-hover) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .panel-toolbar ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .form-actions ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .control-bar ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .search-box {
+  border-color: var(--sts58-border) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .search-box {
+  background-color: var(--sts58-surface) !important;
+  color: var(--sts58-muted) !important;
+  border-color: var(--sts58-strong) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .search-box:hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .search-box:focus-within {
+  border-color: var(--sts58-accent) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .search-box input {
+  color: var(--sts58-ink) !important;
+  background-color: transparent !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .badge-count ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .count ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .tab-bar__count {
+  background-color: var(--sts58-active) !important;
+  color: var(--sts58-ink) !important;
+}
+
+/* 02 · İki ayrı sidebar: ana menü, açık okul ağacı, seçili sınıf/profil */
+html:not([data-theme=dark]) body.page-app #site-sidebar ,
+html:not([data-theme=dark]) body.page-app #site-sidebar .masthead {
+  background-color: var(--sts58-rail) !important;
+  color: var(--sts58-rail-ink) !important;
+  border-color: var(--sts58-rail-hover) !important;
+}
+html:not([data-theme=dark]) body.page-app #site-sidebar .brand {
+  background-color: var(--sts58-surface) !important;
+  color: var(--sts58-ink) !important;
+  border-color: var(--sts58-border) !important;
+}
+html:not([data-theme=dark]) body.page-app #site-sidebar .brand:hover {
+  color: var(--sts58-accent) !important;
+}
+html:not([data-theme=dark]) body.page-app #site-sidebar .topnav .topnav__link {
+  background-color: var(--sts58-rail) !important;
+  color: var(--sts58-rail-ink) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body.page-app #site-sidebar .topnav .topnav__link:hover ,
+html:not([data-theme=dark]) body.page-app #site-sidebar .topnav .topnav__link.topnav__link--section {
+  background-color: var(--sts58-rail-hover) !important;
+  color: var(--sts58-rail-ink) !important;
+  border-color: var(--sts58-rail-hover) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body.page-app #site-sidebar .topnav .topnav__link[aria-current=page] ,
+html:not([data-theme=dark]) body.page-app #site-sidebar .topnav .topnav__link[aria-current=page]:hover {
+  background-color: var(--sts58-rail-selected) !important;
+  color: var(--sts58-rail-on-selected) !important;
+  border-color: var(--sts58-rail-selected) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body.page-app #site-sidebar .topnav .badge-count {
+  background-color: var(--sts58-surface) !important;
+  color: var(--sts58-ink) !important;
+}
+html:not([data-theme=dark]) body.page-app #site-sidebar .sidebar-close {
+  background-color: var(--sts58-surface) !important;
+  color: var(--sts58-accent) !important;
+  border-color: var(--sts58-strong) !important;
+}
+html:not([data-theme=dark]) body.page-app .tree-pane {
+  background-color: var(--sts58-tree) !important;
+  color: var(--sts58-ink) !important;
+  border-color: var(--sts58-border) !important;
+}
+html:not([data-theme=dark]) body.page-app .tree-pane__header {
+  background-color: var(--sts58-tree-head) !important;
+  color: var(--sts58-ink) !important;
+  border-color: var(--sts58-border) !important;
+}
+html:not([data-theme=dark]) body.page-app .tree-pane__directory ,
+html:not([data-theme=dark]) body.page-app .tree-pane a ,
+html:not([data-theme=dark]) body.page-app .tree-branch__toggle {
+  color: var(--sts58-ink) !important;
+}
+html:not([data-theme=dark]) body.page-app .tree-drawer a[data-ancestor] {
+  background-color: var(--sts58-active) !important;
+  color: var(--sts58-ink) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body.page-app .tree-drawer a:hover ,
+html:not([data-theme=dark]) body.page-app .tree-pane__directory:hover ,
+html:not([data-theme=dark]) body.page-app .tree-branch__toggle:hover {
+  background-color: var(--sts58-active) !important;
+  color: var(--sts58-ink) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body.page-app .tree-drawer a[data-ancestor]:hover {
+  background-color: var(--sts58-tree-head) !important;
+  color: var(--sts58-ink) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body.page-app .tree-pane .tree-drawer a[aria-current=page] ,
+html:not([data-theme=dark]) body.page-app .tree-pane .tree-profile[aria-current=page] ,
+html:not([data-theme=dark]) body.page-app .tree-pane .tree-branch__children > a[aria-current=page] ,
+html:not([data-theme=dark]) body.page-app .tree-pane .tree-branch__row a[aria-current=page] {
+  background-color: var(--sts58-selected) !important;
+  color: var(--sts58-on-selected) !important;
+  border-color: var(--sts58-selected) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body.page-app .tree-pane .tree-drawer a[aria-current=page]:hover ,
+html:not([data-theme=dark]) body.page-app .tree-pane .tree-profile[aria-current=page]:hover ,
+html:not([data-theme=dark]) body.page-app .tree-pane .tree-branch__children > a[aria-current=page]:hover ,
+html:not([data-theme=dark]) body.page-app .tree-pane .tree-branch__row a[aria-current=page]:hover {
+  background-color: var(--sts58-selected-hover) !important;
+  color: var(--sts58-on-selected) !important;
+  border-color: var(--sts58-selected-hover) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body.page-app .tree-branch__children ,
+html:not([data-theme=dark]) body.page-app .tree-drawer ul ul {
+  border-color: var(--sts58-border) !important;
+}
+html:not([data-theme=dark]) body.page-app .tree-pane .sidebar-close {
+  background-color: var(--sts58-surface) !important;
+  color: var(--sts58-accent) !important;
+  border-color: var(--sts58-strong) !important;
+}
+
+/* 03 · Okul, alan, sınıf ve öğrenci profil başlıkları */
+html:not([data-theme=dark]) body.page-app.screen-school_detail .page-head {
+  background-color: var(--sts58-active) !important;
+  background-image: linear-gradient(120deg, var(--sts58-active) 0%, var(--sts58-profile-end) 100%) !important;
+  color: var(--sts58-ink) !important;
+  border-color: var(--sts58-border) !important;
+  border-inline-start-color: var(--sts58-accent) !important;
+}
+html:not([data-theme=dark]) body.page-app.screen-department_detail .page-head {
+  background-color: var(--sts58-tree-head) !important;
+  background-image: linear-gradient(120deg, var(--sts58-tree-head) 0%, var(--sts58-soft) 100%) !important;
+  color: var(--sts58-ink) !important;
+  border-color: var(--sts58-border) !important;
+  border-inline-start-color: var(--sts58-accent) !important;
+}
+html:not([data-theme=dark]) body.page-app.screen-class_roster .page-head {
+  background-color: var(--sts58-tree) !important;
+  background-image: linear-gradient(120deg, var(--sts58-tree) 0%, var(--sts58-surface) 100%) !important;
+  color: var(--sts58-ink) !important;
+  border-color: var(--sts58-border) !important;
+  border-inline-start-color: var(--sts58-accent) !important;
+}
+html:not([data-theme=dark]) body.page-app.screen-student_detail .page-head.profile-heading {
+  background-color: var(--sts58-active) !important;
+  background-image: linear-gradient(118deg, var(--sts58-active) 0%, var(--sts58-profile-end) 100%) !important;
+  color: var(--sts58-ink) !important;
+  border-color: var(--sts58-border) !important;
+  border-top-color: var(--sts58-accent) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-heading .page-head__title ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-heading__identity h1 ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-placement__workplace h3 {
+  color: var(--sts58-ink) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-heading__identity .entity-label {
+  background-color: var(--sts58-surface) !important;
+  color: var(--sts58-accent) !important;
+  border-color: var(--sts58-border) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-heading__identity .page-head__sub ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-contacts ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-facts dt ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-placement__workplace small {
+  color: var(--sts58-muted) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-heading__icon {
+  background-color: var(--sts58-accent) !important;
+  color: var(--sts58-white) !important;
+  border-color: var(--sts58-surface) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-heading__icon > span ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-heading__icon .icon {
+  color: var(--sts58-white) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-facts dd ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-contacts dd {
+  color: var(--sts58-ink) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-section-links a {
+  background-color: var(--sts58-surface) !important;
+  color: var(--sts58-ink) !important;
+  border-color: var(--sts58-strong) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-section-links a .icon {
+  color: inherit !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-section-links a:hover {
+  background-color: var(--sts58-active) !important;
+  color: var(--sts58-ink) !important;
+  border-color: var(--sts58-accent) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-section-links a[aria-current] ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-section-links a[aria-current=location] ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-section-links a[aria-current]:hover {
+  background-color: var(--sts58-accent) !important;
+  color: var(--sts58-white) !important;
+  border-color: var(--sts58-accent) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-section-links a[aria-current] .icon {
+  color: inherit !important;
+  background-color: currentColor !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-placement__workplace {
+  background-color: var(--sts58-active) !important;
+  color: var(--sts58-ink) !important;
+  border-color: var(--sts58-border) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-workplace-icon {
+  background-color: var(--sts58-surface) !important;
+  color: var(--sts58-accent) !important;
+  border-color: var(--sts58-border) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-timeline::before {
+  background-color: var(--sts58-border) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-timeline__entry::before {
+  background-color: var(--sts58-surface) !important;
+  border-color: var(--sts58-accent) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-photo-controls ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-placement__actions .sub-collapsible__body ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-edit .sub-collapsible__body ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .teacher-account {
+  border-color: var(--sts58-border) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-placement__actions summary ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-edit summary {
+  color: var(--sts58-accent) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-placement__actions summary:hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-edit summary:hover {
+  color: var(--sts58-hover) !important;
+}
+
+/* 04 · Sekmeler, breadcrumb, konum ve özet göstergeler */
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .breadcrumbs__link ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .workspace-header .back-link {
+  color: var(--sts58-accent) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .breadcrumbs__link:hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .workspace-header .back-link:hover {
+  color: var(--sts58-hover) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .breadcrumbs__item + li::before {
+  color: var(--sts58-muted) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .workspace-header .breadcrumbs__current ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .workspace-header__title {
+  background-color: var(--sts58-active) !important;
+  color: var(--sts58-ink) !important;
+  border-color: var(--sts58-border) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .workspace-header .workspace-back {
+  background-color: var(--sts58-surface) !important;
+  color: var(--sts58-accent) !important;
+  border-color: var(--sts58-strong) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .workspace-header .account__icon {
+  color: var(--sts58-muted) !important;
+  background-color: currentColor !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .tab-bar ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .section-links {
+  border-color: var(--sts58-border) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .tab-bar .tab-bar__item {
+  background-color: var(--sts58-soft) !important;
+  color: var(--sts58-ink) !important;
+  border-color: var(--sts58-strong) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .tab-bar .tab-bar__item:hover {
+  background-color: var(--sts58-active) !important;
+  color: var(--sts58-ink) !important;
+  border-color: var(--sts58-accent) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .tab-bar .tab-bar__item[aria-current] ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .tab-bar .tab-bar__item[aria-current]:hover {
+  background-color: var(--sts58-accent) !important;
+  color: var(--sts58-white) !important;
+  border-color: var(--sts58-accent) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .tab-bar .tab-bar__item[aria-current] .tab-bar__count {
+  background-color: var(--sts58-surface) !important;
+  color: var(--sts58-accent) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .school-tabs .tab-bar__item[aria-current]::after ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .department-tabs .tab-bar__item[aria-current]::after {
+  background-color: var(--sts58-accent) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .kpi-card--total .metric-icon {
+  background-color: var(--sts58-active) !important;
+  color: var(--sts58-ink) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) a.kpi-card:hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) a.kpi-card[aria-current] {
+  background-color: var(--sts58-active) !important;
+  color: var(--sts58-ink) !important;
+  border-color: var(--sts58-accent) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .placement-filter {
+  background-color: var(--sts58-active) !important;
+  color: var(--sts58-ink) !important;
+  border-color: var(--sts58-border) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .placement-filter a {
+  color: var(--sts58-accent) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-attendance__legend ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .cal-weekday {
+  color: var(--sts58-muted) !important;
+}
+
+/* 05 · Formlar ve yalın ikincil işlemler */
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .field__label ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .field > label ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .fieldset__legend {
+  color: var(--sts58-ink) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .input ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) select ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) textarea ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]) {
+  background-color: var(--sts58-surface) !important;
+  color: var(--sts58-ink) !important;
+  border-color: var(--sts58-strong) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .input ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) select ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) textarea {
+  caret-color: var(--sts58-accent) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) input[type=checkbox] ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) input[type=radio] ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) progress {
+  accent-color: var(--sts58-accent) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) input::placeholder ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) textarea::placeholder ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .search-box input::placeholder {
+  color: var(--sts58-muted) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .input:focus ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) select:focus ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) textarea:focus ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .input:focus-visible {
+  border-color: var(--sts58-accent) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .input[aria-invalid=true] ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) input[aria-invalid=true] ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) select[aria-invalid=true] ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) textarea[aria-invalid=true] ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) input:user-invalid ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) select:user-invalid ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) textarea:user-invalid {
+  border-color: var(--sts58-danger) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .field__error ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .form-error {
+  color: var(--sts58-danger) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .reveal-button ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .page-guide__button {
+  background-color: var(--sts58-surface) !important;
+  color: var(--sts58-accent) !important;
+  border-color: var(--sts58-strong) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .reveal-button:hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .page-guide__button:hover {
+  background-color: var(--sts58-soft) !important;
+  color: var(--sts58-hover) !important;
+  border-color: var(--sts58-accent) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) :is(a,button,input).btn {
+  background-color: var(--sts58-surface) !important;
+  color: var(--sts58-accent) !important;
+  border-color: var(--sts58-strong) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) :is(a,button,input).btn:hover {
+  background-color: var(--sts58-soft) !important;
+  color: var(--sts58-hover) !important;
+  border-color: var(--sts58-accent) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn.btn--outline ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn.btn--nav ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn[data-close-create] ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .workspace-header .account .btn:not(.btn--danger) ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .panel__head .btn.btn--outline[data-open-create] {
+  background-color: var(--sts58-surface) !important;
+  color: var(--sts58-accent) !important;
+  border-color: var(--sts58-strong) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn.btn--outline:hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn.btn--nav:hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn[data-close-create]:hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .workspace-header .account .btn:not(.btn--danger):hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .panel__head .btn.btn--outline[data-open-create]:hover {
+  background-color: var(--sts58-soft) !important;
+  color: var(--sts58-hover) !important;
+  border-color: var(--sts58-accent) !important;
+  background-image: none !important;
+}
+
+/* 06 · Ana işlem: belirgin dolu; tekrarlanan satır gezinmesi çerçeveli */
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) :is(a,button,input).btn.btn--primary ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn.btn--launcher ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn.btn--create ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .login-submit ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .panel__head .btn.btn--primary[data-open-create] ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .create-actions .btn.btn--primary[data-open-create] {
+  background-color: var(--sts58-accent) !important;
+  color: var(--sts58-white) !important;
+  border-color: var(--sts58-accent) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) :is(a,button,input).btn.btn--primary:hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn.btn--launcher:hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn.btn--create:hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .login-submit:hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .panel__head .btn.btn--primary[data-open-create]:hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .create-actions .btn.btn--primary[data-open-create]:hover {
+  background-color: var(--sts58-hover) !important;
+  color: var(--sts58-white) !important;
+  border-color: var(--sts58-hover) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .area-actions .btn.btn--primary ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .area-actions .btn.btn--nav ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .roster-actions .btn.btn--primary ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) #school-directory .record-link ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .directory-record-actions .record-link {
+  background-color: var(--sts58-surface) !important;
+  color: var(--sts58-accent) !important;
+  border-color: var(--sts58-strong) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .area-actions .btn.btn--primary:hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .area-actions .btn.btn--nav:hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .roster-actions .btn.btn--primary:hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) #school-directory .record-link:hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .directory-record-actions .record-link:hover {
+  background-color: var(--sts58-soft) !important;
+  color: var(--sts58-hover) !important;
+  border-color: var(--sts58-accent) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn.btn--outline[data-open-create]:not(.btn--primary):not(.btn--edit) {
+  background-color: var(--sts58-surface) !important;
+  color: var(--sts58-accent) !important;
+  border-color: var(--sts58-strong) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn.btn--outline[data-open-create]:not(.btn--primary):not(.btn--edit):hover {
+  background-color: var(--sts58-soft) !important;
+  color: var(--sts58-hover) !important;
+  border-color: var(--sts58-accent) !important;
+  background-image: none !important;
+}
+
+/* 07 · Düzenle / atama / arşiv-sil: tüm ekranlarda aynı semantik */
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn.btn--edit ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn.btn--edit[data-open-create] {
+  background-color: var(--sts58-surface) !important;
+  color: var(--sts58-edit) !important;
+  border-color: var(--sts58-edit) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn.btn--edit:hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn.btn--edit[data-open-create]:hover {
+  background-color: var(--sts58-edit-bg) !important;
+  color: var(--sts58-edit) !important;
+  border-color: var(--sts58-edit) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn.btn--assign ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) #placement-results .btn.btn--assign ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) #placement-results:has([data-placement-active=waiting]) .btn.btn--assign {
+  background-color: var(--sts58-surface) !important;
+  color: var(--sts58-assign) !important;
+  border-color: var(--sts58-assign) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn.btn--assign:hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) #placement-results .btn.btn--assign:hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) #placement-results:has([data-placement-active=waiting]) .btn.btn--assign:hover {
+  background-color: var(--sts58-assign-bg) !important;
+  color: var(--sts58-assign) !important;
+  border-color: var(--sts58-assign) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn[data-confirm-target]:not(.btn--primary):not(.btn--danger) ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn.btn--danger {
+  background-color: var(--sts58-surface) !important;
+  color: var(--sts58-danger) !important;
+  border-color: var(--sts58-danger) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn[data-confirm-target]:not(.btn--primary):not(.btn--danger):hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn.btn--danger:hover {
+  background-color: var(--sts58-danger-bg) !important;
+  color: var(--sts58-danger) !important;
+  border-color: var(--sts58-danger) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) dialog .btn.btn--danger ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) #action-confirmation .btn.btn--danger ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn.btn--primary[data-confirm-target] {
+  background-color: var(--sts58-danger) !important;
+  color: var(--sts58-white) !important;
+  border-color: var(--sts58-danger) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) dialog .btn.btn--danger:hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) #action-confirmation .btn.btn--danger:hover ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn.btn--primary[data-confirm-target]:hover {
+  background-color: var(--sts58-danger-hover) !important;
+  color: var(--sts58-white) !important;
+  border-color: var(--sts58-danger-hover) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn.btn--link {
+  color: var(--sts58-accent) !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn.btn--link:hover {
+  color: var(--sts58-hover) !important;
+  background-color: transparent !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn[aria-pressed=true]:not(.btn--danger):not(.btn--edit) {
+  background-color: var(--sts58-selected) !important;
+  color: var(--sts58-on-selected) !important;
+  border-color: var(--sts58-selected) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) :is(a,button,input).btn:disabled ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) :is(a,button,input).btn[aria-disabled=true] ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .panel__head .btn.btn--primary:disabled ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn.btn--primary[data-open-create]:disabled ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn.btn--edit[data-open-create]:disabled {
+  background-color: var(--sts58-disabled-bg) !important;
+  color: var(--sts58-disabled) !important;
+  border-color: var(--sts58-strong) !important;
+  background-image: none !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .input:disabled ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) select:disabled ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) textarea:disabled {
+  background-color: var(--sts58-disabled-bg) !important;
+  color: var(--sts58-disabled) !important;
+  border-color: var(--sts58-border) !important;
+}
+
+/* 08 · Uyarılar, durumlar ve profil devam takvimi; marka rengine dönüştürülmez */
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .alert ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .guardian-lookup-banner {
+  background-color: var(--sts58-info-bg) !important;
+  color: var(--sts58-info) !important;
+  border-color: var(--sts58-info) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-attendance__total {
+  background-color: var(--sts58-warning-bg) !important;
+  color: var(--sts58-warning) !important;
+  border-color: var(--sts58-warning) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .pill--success ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .alert--success ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .mini-kpi__item--ok ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .kpi-card--placed .metric-icon ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-attendance__total--present ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-attendance .cal-day.present {
+  background-color: var(--sts58-success-bg) !important;
+  color: var(--sts58-success) !important;
+  border-color: var(--sts58-success) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .pill--warning ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .alert--warning ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .mini-kpi__item--warn ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .kpi-card--waiting .metric-icon ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-attendance .cal-day.late {
+  background-color: var(--sts58-warning-bg) !important;
+  color: var(--sts58-warning) !important;
+  border-color: var(--sts58-warning) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .pill--danger ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .alert--error ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .alert--danger ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .mini-kpi__item--danger ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-attendance__total--absent ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-attendance .cal-day.absent {
+  background-color: var(--sts58-danger-bg) !important;
+  color: var(--sts58-danger) !important;
+  border-color: var(--sts58-danger) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .pill--info ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .alert--info ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .mini-kpi__item--info ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-attendance__total--excused ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-attendance .cal-day.excused {
+  background-color: var(--sts58-info-bg) !important;
+  color: var(--sts58-info) !important;
+  border-color: var(--sts58-info) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .pill--neutral ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-heading__statuses .pill--neutral {
+  background-color: var(--sts58-neutral-bg) !important;
+  color: var(--sts58-neutral) !important;
+  border-color: var(--sts58-neutral) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-attendance__total--review ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-attendance .cal-day.review {
+  background-color: var(--sts58-review-bg) !important;
+  color: var(--sts58-review) !important;
+  border-color: var(--sts58-review) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .alert .alert__text ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .alert strong ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .alert small ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .alert a ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .guardian-lookup-banner a {
+  color: inherit !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .panel--danger-zone {
+  border-color: var(--sts58-danger) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .panel--danger-zone .panel__title {
+  color: var(--sts58-danger) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-attendance .cal-day:not(.present):not(.absent):not(.excused):not(.late):not(.review) {
+  background-color: var(--sts58-soft) !important;
+  color: var(--sts58-muted) !important;
+  border-color: var(--sts58-border) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-attendance .cal-day[aria-current=date] {
+  border-color: var(--sts58-accent) !important;
+}
+
+/* 09 · Giriş ve özgün STS logosu; fotoğraf yerleşimi korunur */
+html:not([data-theme=dark]) body.page-auth .site-header ,
+html:not([data-theme=dark]) body.page-auth .masthead ,
+html:not([data-theme=dark]) body.page-auth .brand {
+  background-color: var(--sts58-surface) !important;
+  color: var(--sts58-ink) !important;
+  border-color: var(--sts58-border) !important;
+}
+html:not([data-theme=dark]) body.page-auth .auth-card ,
+html:not([data-theme=dark]) body.page-auth .auth-card__foot ,
+html:not([data-theme=dark]) body.page-auth .auth-card__notice {
+  border-color: var(--sts58-border) !important;
+}
+html:not([data-theme=dark]) body.page-auth .auth-card__desc ,
+html:not([data-theme=dark]) body.page-auth .auth-card__foot ,
+html:not([data-theme=dark]) body.page-auth .masthead__context {
+  color: var(--sts58-muted) !important;
+}
+html:not([data-theme=dark]) body.page-auth .auth-card h2 ,
+html:not([data-theme=dark]) body.page-auth #login-title {
+  color: var(--sts58-ink) !important;
+}
+html:not([data-theme=dark]) body.page-auth .login-cover {
+  background-color: var(--sts58-login-cover) !important;
+  background-image: linear-gradient(180deg, rgb(var(--sts58-login-cover-rgb) / .90) 0%, rgb(var(--sts58-login-cover-rgb) / .95) 52%, var(--sts58-login-cover) 100%), url('/assets/egitim.jpg') !important;
+  color: var(--sts58-login-ink) !important;
+}
+html:not([data-theme=dark]) body.page-auth .login-cover .cover-copy h1 ,
+html:not([data-theme=dark]) body.page-auth .login-cover .cover-copy p ,
+html:not([data-theme=dark]) body.page-auth .login-cover .cover-copy a {
+  color: var(--sts58-login-ink) !important;
+}
+html:not([data-theme=dark]) body.page-auth .login-cover .cover-copy::before {
+  background-color: var(--sts58-signal) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .brand img[src*="sts-logo-"] ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) img.login-logo[src*="sts-logo-"] ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .print-brand img[src*="sts-logo-"] {
+  filter: var(--sts58-logo-filter) !important;
+  background-color: transparent !important;
+}
+
+/* 10 · Mevcut odak halkasını koru; koyu menüde açık odak rengi */
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) :focus-visible ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn:focus-visible ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .input:focus-visible ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .tree-drawer :is(a,button):focus-visible ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .create-dialog :focus-visible ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .profile-section-links a:focus-visible {
+  outline-color: var(--sts58-accent) !important;
+}
+html:not([data-theme=dark]) body.page-app #site-sidebar .topnav :focus-visible {
+  outline-color: var(--sts58-rail-ink) !important;
+}
+html:not([data-theme=dark]) body.page-app .tree-pane a[aria-current=page]:focus-visible ,
+html:not([data-theme=dark]) body.page-app .tab-bar__item[aria-current]:focus-visible {
+  outline-color: var(--sts58-hover) !important;
+}
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .create-dialog::backdrop ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .navigation-settings::backdrop ,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) #action-confirmation::backdrop {
+  background-color: rgb(22 26 24 / 30%) !important;
+}
+
+/* Pasif kontroller: hover, kaydet ve atama renkleri pasif durumu aşmaz. */
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) :is(a,button,input).btn:disabled:hover,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) :is(a,button,input).btn[aria-disabled=true]:hover,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .panel__head .btn.btn--primary[data-open-create]:disabled:hover,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) .btn.btn--edit[data-open-create]:disabled:hover,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) #placement-results .btn.btn--assign:disabled,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) #placement-results .btn.btn--assign:disabled:hover,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) #placement-results:has([data-placement-active=waiting]) .btn.btn--assign:disabled,
+html:not([data-theme=dark]) body:is(.page-app,.page-auth) #placement-results:has([data-placement-active=waiting]) .btn.btn--assign:disabled:hover {
+  background-color: var(--sts58-disabled-bg) !important;
+  background-image: none !important;
+  color: var(--sts58-disabled) !important;
+  border-color: var(--sts58-strong) !important;
+}
+}
+
+@media screen {
+ html:not([data-theme=dark]) body.page-app #school-explorer a.tree-pane__directory[aria-current=page] {
+   background-color:var(--sts58-selected)!important;color:var(--sts58-on-selected)!important;
+   box-shadow:inset 3px 0 var(--sts58-accent)!important;
+ }
+ html:not([data-theme=dark]) body.page-app .account strong { color:var(--sts58-ink)!important }
+ html:not([data-theme=dark]) body.page-app .profile-heading__identity p.entity-label { background-color:transparent!important }
+}
+
+@media screen {
+ html:not([data-theme=dark]) body.page-app #school-explorer .tree-drawer :is(a,.tree-profile)[aria-current=page] {
+   box-shadow:inset 3px 0 var(--sts58-accent)!important;
+ }
+}
