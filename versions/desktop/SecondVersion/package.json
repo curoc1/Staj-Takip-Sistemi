@@ -1,0 +1,64 @@
+{
+  "name": "sts-desktop",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Staj Takip Sistemi masaüstü yönetim uygulaması",
+  "main": "main.js",
+  "author": "Staj Takip Sistemi",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis portable --publish never",
+    "build:portable": "electron-builder --win portable --publish never",
+    "check": "node --check main.js && node --check preload.js && node --check src/config-store.js && node --check renderer/shell.js && node --check renderer/offline.js"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.stajtakipsistemi.desktop.admin",
+    "productName": "STS Masaüstü",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**",
+      "renderer/**",
+      "assets/**",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/sts.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "executableName": "STS"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "STS Masaüstü",
+      "uninstallDisplayName": "STS Masaüstü",
+      "installerLanguages": [
+        "tr_TR"
+      ],
+      "language": "1055",
+      "multiLanguageInstaller": true,
+      "displayLanguageSelector": false,
+      "artifactName": "STS-Kurulum.exe",
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "portable": {
+      "artifactName": "STS-Tasinabilir.exe"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/curoc1/Staj-Takip-Sistemi.git"
+  }
+}

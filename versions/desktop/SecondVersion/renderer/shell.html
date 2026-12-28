@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; frame-src file:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+  <title>STS Masaüstü</title>
+  <link rel="stylesheet" href="shell.css">
+  <script src="shell.js" defer></script>
+</head>
+<body>
+  <header id="chrome">
+    <div class="titlebar">
+      <div class="identity">
+        <img src="../assets/sts-logo-icon.png" alt="" class="title-logo">
+        <span class="app-title">Staj Takip Sistemi</span>
+        <span class="role">Yönetici</span>
+      </div>
+      <button id="open-designs" title="Tasarımı değiştir" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M9 9v11"/></svg>
+        <span id="design-name"></span><span id="host"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <button id="theme" class="square" title="Koyu temaya geç" aria-label="Koyu temaya geç" disabled>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+      <div class="window-controls" role="group" aria-label="Pencere denetimleri">
+        <button type="button" data-window="minimize" title="Simge durumuna küçült" aria-label="Simge durumuna küçült"><span class="icon minimize" aria-hidden="true"></span></button>
+        <button type="button" data-window="maximize" id="maximize" title="Ekranı kapla" aria-label="Ekranı kapla"><span class="icon maximize" aria-hidden="true"></span></button>
+        <button type="button" data-window="close" title="Kapat" aria-label="Kapat"><span class="icon close" aria-hidden="true"></span></button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="tool-group" role="group" aria-label="Sayfada gezinme">
+        <button type="button" class="square" data-nav="back" title="Geri" aria-label="Geri" disabled><span class="icon back" aria-hidden="true"></span></button>
+        <button type="button" class="square" data-nav="forward" title="İleri" aria-label="İleri" disabled><span class="icon forward" aria-hidden="true"></span></button>
+        <button type="button" class="square" data-nav="reload" title="Sayfayı yenile" aria-label="Sayfayı yenile" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6h-6m6 0a8 8 0 1 0-2 7"/></svg></button>
+      </div>
+      <nav class="tool-group routes" aria-label="Hızlı erişim">
+        <button type="button" data-nav="/schools" aria-label="Okullar" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9 12 3l10 6M4 10v10m16-10v10M2 21h20M9 21v-7h6v7M12 8v1"/></svg><span>Okullar</span></button>
+        <button type="button" data-nav="/reports" aria-label="Raporlar" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18h17M9 16v-5m5 5V5m5 11V8"/></svg><span>Raporlar</span></button>
+        <button type="button" data-nav="/admin/audit" aria-label="Denetim Günlüğü" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM8 12h8m-8 4h5"/></svg><span>Denetim Günlüğü</span></button>
+      </nav>
+      <div class="tool-group outputs" role="group" aria-label="Belge işlemleri">
+        <button type="button" data-output="print" title="Açık sayfayı yazdır" aria-label="Yazdır" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg><span>Yazdır</span></button>
+        <button type="button" data-output="pdf" title="Açık sayfayı PDF olarak kaydet" aria-label="PDF Kaydet" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>PDF Kaydet</span></button>
+      </div>
+      <div class="tool-group status-tools" role="group" aria-label="Bağlantı ve uygulama denetimleri">
+        <button id="health" class="health" type="button" title="Sunucu durumunu denetle" disabled><span class="status-dot" aria-hidden="true"></span><span id="health-label">Denetleniyor</span></button>
+        <button type="button" id="lock" title="Ekranı kilitle (Ctrl+Shift+L)" aria-label="Ekranı Kilitle" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span>Kilitle</span></button>
+        <button type="button" id="open-settings" title="Sunucu ve ekran kilidi ayarları" aria-label="Ayarlar" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M7 4h4v4H7zM13 10h4v4h-4zM7 16h4v4H7z"/></svg><span>Ayarlar</span></button>
+      </div>
+    </div>
+    <div id="update-banner" role="status" hidden>
+      <strong id="new-version"></strong>
+      <button id="show-release">Güncellemeyi incele</button>
+    </div>
+    <div class="notice" id="notice" role="status" hidden></div>
+  </header>
+
+  <main id="workspace" aria-label="STS çalışma alanı">
+    <iframe id="offline-frame" title="Sunucu bağlantısı" sandbox="allow-scripts allow-same-origin" hidden></iframe>
+  </main>
+
+  <dialog id="settings" class="dialog settings-dialog" aria-labelledby="settings-title">
+    <header class="dialog-header">
+      <div>
+        <h1 id="settings-title">Ayarlar</h1>
+        <p>Masaüstü tercihlerinizi yönetin.</p>
+      </div>
+      <button class="square" id="close-settings" type="button" title="Ayarları kapat" aria-label="Ayarları kapat"><span class="icon close" aria-hidden="true"></span></button>
+    </header>
+    <nav class="sections" aria-label="Ayar bölümleri">
+      <button type="button" data-section="general" aria-pressed="true">Genel</button>
+      <button type="button" data-section="security" aria-pressed="false">Güvenlik</button>
+      <button type="button" data-section="updates" aria-pressed="false">Güncellemeler</button>
+    </nav>
+    <div class="dialog-body" id="general">
+      <form id="settings-form">
+        <fieldset>
+          <legend>Tasarım seçimi</legend>
+          <div class="designs" id="designs"></div>
+          <p id="selected-host"></p>
+          <p class="hint" id="server-hint">Tasarımı değiştirdiğinizde oturum kapanır. Yeni tasarıma tekrar giriş yapmanız gerekir.</p>
+          <label for="auto-lock">Hareketsizlikte ekranı kilitle</label>
+          <select id="auto-lock" aria-describedby="auto-hint" disabled>
+            <option value="0">Kapalı</option>
+            <option value="5">5 dakika</option>
+            <option value="10">10 dakika</option>
+            <option value="15">15 dakika</option>
+            <option value="30">30 dakika</option>
+          </select>
+          <p id="auto-hint" class="hint">Otomatik kilidi etkinleştirmek için önce PIN belirleyin.</p>
+          <p id="settings-error" class="form-error" role="alert" hidden></p>
+          <button class="primary" type="submit">Ayarları Kaydet</button>
+        </fieldset>
+      </form>
+
+    </div>
+    <div class="dialog-body" id="security" hidden>
+      <form id="pin-form">
+        <fieldset>
+          <legend>Ekran kilidi PIN’i</legend>
+          <div id="current-pin-wrap" hidden>
+            <label for="current-pin">Mevcut PIN</label>
+            <input id="current-pin" type="password" inputmode="numeric" maxlength="8" pattern="[0-9]{4,8}" autocomplete="current-password">
+          </div>
+          <div class="paired">
+            <div>
+              <label for="new-pin">Yeni PIN</label>
+              <input id="new-pin" type="password" inputmode="numeric" maxlength="8" pattern="[0-9]{4,8}" autocomplete="new-password" required>
+            </div>
+            <div>
+              <label for="repeat-pin">Yeni PIN (tekrar)</label>
+              <input id="repeat-pin" type="password" inputmode="numeric" maxlength="8" pattern="[0-9]{4,8}" autocomplete="new-password" required>
+            </div>
+          </div>
+          <p class="hint">PIN 4–8 rakamdan oluşmalıdır.</p>
+          <p id="pin-error" class="form-error" role="alert" hidden></p>
+          <p id="pin-wait" class="hint" hidden></p>
+          <div class="inline-controls">
+            <button id="pin-save" type="submit">PIN Oluştur</button>
+            <button class="danger" id="pin-remove" type="button" hidden>PIN’i Kaldır</button>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="session-section" aria-labelledby="session-title">
+        <h2 id="session-title">Oturum</h2>
+        <p class="hint">Bu işlem yerel oturum verilerini siler ve giriş sayfasını açar.</p>
+        <button class="danger" type="button" id="clear-session">Oturumu Temizle</button>
+        <p id="session-error" class="form-error" role="alert" hidden></p>
+      </section>
+    </div>
+    <div class="dialog-body" id="updates" hidden>
+      <div class="version-row">
+        <img src="../assets/sts-logo-icon.png" alt="" class="title-logo">
+        <div><h2>STS Masaüstü</h2><p id="version"></p></div>
+      </div>
+      <div>
+        <h2 id="update-status" role="status"></h2>
+        <p id="last-check" class="hint"></p>
+        <p id="update-hint" class="hint"></p>
+        <div class="inline-controls">
+          <button type="button" id="check-updates">Güncellemeleri denetle</button>
+          <button type="button" class="primary" id="open-releases">GitHub Releases’ı aç
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H4v15h15v-6M13 4h7v7M20 4 9 15"/></svg>
+          </button>
+        </div>
+        <p id="update-error" class="form-error" role="alert" hidden></p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="lock-screen" class="dialog lock-dialog" aria-labelledby="lock-title" aria-describedby="lock-description">
+    <div class="lock-body">
+      <img class="full-logo" src="../assets/sts-logo-full.png" alt="Staj Takip Sistemi">
+      <div class="shield" aria-hidden="true"><span class="icon padlock"></span></div>
+      <h1 id="lock-title">Ekran kilitli</h1>
+      <p id="lock-description">Devam etmek için ekran kilidi PIN’inizi girin.</p>
+      <form id="lock-form">
+        <label for="lock-pin">PIN</label>
+        <input id="lock-pin" type="password" inputmode="numeric" maxlength="8" pattern="[0-9]{4,8}" autocomplete="current-password" required autofocus>
+        <div id="lock-confirm-wrap" hidden>
+          <label for="lock-confirm">PIN (tekrar)</label>
+          <input id="lock-confirm" type="password" inputmode="numeric" maxlength="8" pattern="[0-9]{4,8}" autocomplete="new-password">
+        </div>
+        <p id="lock-error" class="form-error" role="alert" hidden></p>
+        <p id="lock-wait" class="hint" hidden></p>
+        <button class="primary lock-submit" id="lock-submit" type="submit">Kilidi Aç</button>
+        <button class="text-button" id="cancel-lock" type="button" hidden>Vazgeç</button>
+      </form>
+      <button class="text-button danger" id="recover" type="button">Oturumu Kapat ve Kilidi Sıfırla</button>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -18,6 +18,7 @@
 | [`versions/fourth/`](versions/fourth/) | FourthVersion | Web, Android ve Windows istemci kaynakları |
 | [`versions/fifth/`](versions/fifth/) | FifthVersion | Ortak uygulama, sekiz tasarım ve istemci kaynakları |
 | [`versions/desktop/FirstVersion/`](versions/desktop/FirstVersion/) | Desktop FirstVersion | İlk Electron yönetim uygulaması · Arşiv |
+| [`versions/desktop/SecondVersion/`](versions/desktop/SecondVersion/) | Desktop SecondVersion | Sekiz tasarım, tema seçimi, PIN kilidi, PDF ve sürüm denetimi |
 
 ## Yerel deneme
 
