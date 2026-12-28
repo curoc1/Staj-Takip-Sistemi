@@ -24,7 +24,7 @@ function Press-Sts([string]$name){
     $b.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
 }
 Press-Sts 'Kurulumu başlat'
-Press-Sts 'STS’yi aç'
+Press-Sts "STS’yi aç"
 if (!$process.WaitForExit(15000) -or $process.ExitCode -ne 0) { throw 'Installer failed' }
 $dest=Join-Path $env:LOCALAPPDATA 'Programs\sts-desktop'
 if (!(Test-Path "$dest\STS.exe")) { throw 'Missing STS.exe' }
