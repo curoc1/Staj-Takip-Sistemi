@@ -4,15 +4,7 @@ permissions:
   contents: read
 jobs:
   unix:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: macos-latest
-            arch: arm64
-          - os: macos-latest
-            arch: x64
-    runs-on: ${{ matrix.os }}
+    runs-on: macos-latest
     timeout-minutes: 20
     defaults:
       run:
@@ -35,28 +27,38 @@ jobs:
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
         run: |
-          npm run build:mac -- --${{ matrix.arch }}
-          image="dist/STS-macOS-${{ matrix.arch }}.dmg"
-          hdiutil verify "$image"
-          mount="$RUNNER_TEMP/STS-mount"
-          mkdir -p "$mount"
-          hdiutil attach -readonly -nobrowse -mountpoint "$mount" "$image"
-          trap 'hdiutil detach "$mount" || true' EXIT
-          ditto "$mount/STS Masaüstü.app" "$RUNNER_TEMP/STS.app"
-          exe="$RUNNER_TEMP/STS.app/Contents/MacOS/STS Masaüstü"
-          file "$exe"
-          lipo -verify_arch "${{ matrix.arch }}" "$exe"
-          if [[ "$(uname -m)" != "${{ matrix.arch }}" ]]; then shasum -a 256 "$image"; exit 0; fi
-          "$exe" >"$RUNNER_TEMP/launch.log" 2>&1 &
-          pid=$!
-          sleep 10
-          kill -0 "$pid" || { cat "$RUNNER_TEMP/launch.log"; exit 1; }
-          ps -ax -o command | grep '[S]TS.app/Contents/Frameworks/.*--type=renderer' >/dev/null
-          kill "$pid"
-          shasum -a 256 "$image"
+          npm run build:mac -- --arm64 --x64
+          for arch in arm64 x64; do
+            image="dist/STS-macOS-$arch.dmg"
+            hdiutil verify "$image"
+            mount="$RUNNER_TEMP/mount-$arch"
+            mkdir -p "$mount"
+            hdiutil attach -readonly -nobrowse -mountpoint "$mount" "$image"
+            target="$RUNNER_TEMP/STS-$arch.app"
+            ditto "$mount/STS Masaüstü.app" "$target"
+            hdiutil detach "$mount"
+            codesign --verify --deep --strict "$target"
+            exe="$target/Contents/MacOS/STS Masaüstü"
+            file "$exe"
+            cpu="$arch"
+            if [[ "$arch" = x64 ]]; then cpu=x86_64; fi
+            lipo -verify_arch "$cpu" "$exe"
+            shasum -a 256 "$image"
+            if [[ "$(uname -m)" = "$cpu" ]] || arch -"$cpu" /usr/bin/true; then
+              "$exe" >"$RUNNER_TEMP/launch-$arch.log" 2>&1 &
+              pid=$!
+              sleep 10
+              kill -0 "$pid" || { cat "$RUNNER_TEMP/launch-$arch.log"; exit 1; }
+              ps -axww -o command >"$RUNNER_TEMP/ps-$arch"
+              grep -q "STS-$arch.app/Contents/Frameworks/.*--type=renderer" "$RUNNER_TEMP/ps-$arch" || { cat "$RUNNER_TEMP/launch-$arch.log"; exit 1; }
+              echo "Verified renderer $arch"
+              kill "$pid"
+              wait "$pid" || true
+            fi
+          done
       - uses: actions/upload-artifact@v5
         with:
-          name: STS-Mac-${{ matrix.arch }}
+          name: STS-Mac
           path: |
             versions/desktop/SecondVersion/dist/*.dmg
             versions/desktop/SecondVersion/dist/*.AppImage

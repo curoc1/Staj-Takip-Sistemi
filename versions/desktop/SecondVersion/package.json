@@ -74,7 +74,8 @@
       "executableName": "sts-desktop",
       "maintainer": "Curoc1 <149861639+curoc1@users.noreply.github.com>",
       "artifactName": "STS-Linux-${arch}.${ext}"
-    }
+    },
+    "afterPack": "installer/mac-sign.cjs"
   },
   "repository": {
     "type": "git",
