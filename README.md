@@ -2,11 +2,17 @@
 
 12A Bilişim Teknolojileri 2026-2027 grup yazılım projesi kapsamında geliştirilen **Staj Takip Sistemi** sürümleri tek bir düzenli çatı altında toplanmıştır.
 
-## Windows x64 · Desktop SecondVersion 2.0.0
+## Windows x64
 
-**[Windows için kurulum](https://github.com/curoc1/Staj-Takip-Sistemi/releases/download/desktop-v2.0.0/STS-Kurulum.exe)** · **[Kurulumsuz çalıştır](https://github.com/curoc1/Staj-Takip-Sistemi/releases/download/desktop-v2.0.0/STS-Tasinabilir.exe)** · [SHA-256](https://github.com/curoc1/Staj-Takip-Sistemi/releases/download/desktop-v2.0.0/SHA256SUMS.txt)
+**[↓ Windows için indir · STS-Kurulum.exe](https://github.com/curoc1/Staj-Takip-Sistemi/releases/download/desktop-v2.1.0/STS-Kurulum.exe)** · [Kurulumsuz sürüm](https://github.com/curoc1/Staj-Takip-Sistemi/releases/download/desktop-v2.1.0/STS-Tasinabilir.exe)
 
-İki EXE dosyasından birini seçin. Paketler dijital olarak imzalanmamıştır. Yönetim uygulaması internet ve kurum hesabı gerektirir.
+## Linux x64
+
+**[↓ Ubuntu / Debian · DEB](https://github.com/curoc1/Staj-Takip-Sistemi/releases/download/desktop-v2.1.0/STS-Linux-amd64.deb)** · [AppImage](https://github.com/curoc1/Staj-Takip-Sistemi/releases/download/desktop-v2.1.0/STS-Linux-x86_64.AppImage)
+
+Yalnızca cihazınıza uygun dosyayı indirin. [SHA-256 değerleri](https://github.com/curoc1/Staj-Takip-Sistemi/releases/download/desktop-v2.1.0/SHA256SUMS.txt) · [Sürüm notları](https://github.com/curoc1/Staj-Takip-Sistemi/releases/tag/desktop-v2.1.0)
+
+Windows paketlerinde yayıncı imzası yoktur. İşletim sistemi kurulumu engelleyebilir. Kurum cihazlarında yöneticinizin onayladığı kurulum yöntemini kullanın.
 
 **[Etkileşimli demo](https://demo.stajtakipsistemi.com/)** · [Çevrimdışı demo ZIP](https://github.com/curoc1/Staj-Takip-Sistemi/releases/download/desktop-v2.0.0/STS-Demo.zip) — Klasörü çıkarıp `index.html` dosyasını açın. Demo örnek verilerle çalışır.
 
