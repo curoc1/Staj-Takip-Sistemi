@@ -4,17 +4,22 @@
 
 **[↓ Windows için indir · STS-Kurulum.exe](https://github.com/curoc1/Staj-Takip-Sistemi/releases/download/desktop-v2.1.0/STS-Kurulum.exe)** · [Kurulumsuz sürüm](https://github.com/curoc1/Staj-Takip-Sistemi/releases/download/desktop-v2.1.0/STS-Tasinabilir.exe)
 
+## macOS
+
+**[↓ Apple Silicon · M serisi (önizleme)](https://github.com/curoc1/Staj-Takip-Sistemi/releases/download/desktop-v2.1.0/STS-macOS-arm64.dmg)** · [Intel Mac](https://github.com/curoc1/Staj-Takip-Sistemi/releases/download/desktop-v2.1.0/STS-macOS-x64.dmg)
+
 ## Linux x64
 
 **[↓ Ubuntu / Debian · DEB](https://github.com/curoc1/Staj-Takip-Sistemi/releases/download/desktop-v2.1.0/STS-Linux-amd64.deb)** · [AppImage](https://github.com/curoc1/Staj-Takip-Sistemi/releases/download/desktop-v2.1.0/STS-Linux-x86_64.AppImage)
 
 Yalnızca cihazınıza uygun dosyayı indirin. [SHA-256 değerleri](https://github.com/curoc1/Staj-Takip-Sistemi/releases/download/desktop-v2.1.0/SHA256SUMS.txt) · [Sürüm notları](https://github.com/curoc1/Staj-Takip-Sistemi/releases/tag/desktop-v2.1.0)
 
-Windows paketlerinde yayıncı imzası yoktur. İşletim sistemi kurulumu engelleyebilir. Kurum cihazlarında yöneticinizin onayladığı kurulum yöntemini kullanın.
+Windows paketlerinde yayıncı imzası yoktur. Mac sürümlerinde Apple Developer ID imzası ve noter onayı yoktur. İşletim sistemi kurulumu engelleyebilir. Kurum cihazlarında yöneticinizin onayladığı kurulum yöntemini kullanın.
 
 ## İlk kullanım
 
 - **Windows** — Kurucuda isterseniz hedef klasörü değiştirin. **Kurulumu başlat** düğmesine basın. İşlem tamamlandığında **STS’yi aç** seçeneğini kullanın.
+- **macOS** — Apple menüsünden **Bu Mac Hakkında** bölümüne bakın. M serisi çip için Apple Silicon, Intel işlemci için Intel paketini seçin. DMG dosyasını açıp uygulamayı Uygulamalar klasörüne taşıyın.
 - **Linux** — DEB paketini yazılım merkezinde açın. AppImage için dosya özelliklerinden çalıştırma izni verin. AppImage sisteminizde FUSE desteği gerektirebilir.
 
 İnternete bağlanın ve üst çubuktan okulunuzun kullandığı tasarımı seçin. Sekiz tasarımın kayıtları farklı olabilir. Tasarım değiştirmek oturumu kapatır. Kurum hesabınızla giriş yaptığınızda Okullar, Raporlar ve Denetim Günlüğü kısayolları hesabınızın yetkileriyle çalışır.
