@@ -5,7 +5,10 @@ const RELEASE_PAGE = `https://github.com/${REPO}/releases/latest`;
 const API = `https://api.github.com/repos/${REPO}/releases/latest`;
 
 function installation(platform, packaged, env) {
-  if (!packaged || platform !== 'win32') return 'development';
+  if (!packaged) return 'development';
+  if (platform === 'darwin') return 'mac';
+  if (platform === 'linux') return env.APPIMAGE ? 'appimage' : 'linux';
+  if (platform !== 'win32') return 'development';
   return env.PORTABLE_EXECUTABLE_FILE || env.PORTABLE_EXECUTABLE_DIR ? 'portable' : 'nsis';
 }
 

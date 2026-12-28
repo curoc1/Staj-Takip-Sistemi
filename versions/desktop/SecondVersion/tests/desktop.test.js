@@ -57,13 +57,16 @@ test('PIN deneme sınırı yeniden açılışta korunur', t => {
   assert.ok(new ConfigStore(dir).verifyPin('0123').retryAt > Date.now());
 });
 
-test('Yalnız paketlenmiş Windows kurulumunda otomatik sürüm kontrolü yapılır', () => {
+test('Kurulu ve taşınabilir paketler işletim sistemine göre ayrılır', () => {
   assert.equal(installation('win32', true, {}), 'nsis');
   for (const key of ['PORTABLE_EXECUTABLE_FILE', 'PORTABLE_EXECUTABLE_DIR']) {
     assert.equal(installation('win32', true, { [key]: 'example' }), 'portable');
   }
   assert.equal(installation('win32', false, {}), 'development');
-  assert.equal(installation('linux', true, {}), 'development');
+  assert.equal(installation('linux', true, {}), 'linux');
+  assert.equal(installation('linux', true, {APPIMAGE:'/tmp/STS.AppImage'}), 'appimage');
+  assert.equal(installation('darwin', true, {}), 'mac');
+  assert.equal(installation('darwin', false, {}), 'development');
 });
 
 const release = { tag_name: 'v2.10.0', draft: false, prerelease: false };

@@ -115,7 +115,7 @@ function renderDesigns(next) {
 }
 
 function renderUpdates({ update, version, installType, lockMode }) {
-  const types = { nsis: 'Windows kurulumu', portable: 'Taşınabilir sürüm', development: 'Geliştirme ortamı' };
+  const types = { mac: 'macOS', linux: 'Linux', appimage: 'Linux AppImage', nsis: 'Windows kurulumu', portable: 'Taşınabilir sürüm', development: 'Geliştirme ortamı' };
   const labels = {
     idle: 'Henüz denetlenmedi',
     checking: 'GitHub Releases denetleniyor…',
@@ -130,12 +130,13 @@ function renderUpdates({ update, version, installType, lockMode }) {
   byId('update-banner').hidden = Boolean(lockMode) || update.status !== 'available';
   byId('new-version').textContent = update.status === 'available' ? labels.available : '';
   byId('update-status').textContent = development
-    ? 'Güncelleme denetimi Windows paketlerinde kullanılabilir.' : labels[update.status];
+    ? 'Güncelleme denetimi dağıtım paketlerinde kullanılabilir.' : labels[update.status];
   byId('last-check').textContent = update.checkedAt ? `Son denetim · ${localeTime.format(update.checkedAt)}` : '';
   byId('check-updates').disabled = development || update.status === 'checking';
-  byId('update-hint').textContent = installType === 'portable'
-    ? 'Güncellemeleri elle denetleyin. Yeni sürümü kullanmak için GitHub Releases sayfasından STS-Tasinabilir.exe dosyasını indirin.'
-    : 'Uygulama otomatik indirme veya kurulum yapmaz. Güncellemek için GitHub Releases sayfasından STS-Kurulum.exe dosyasını indirin.';
+  const manual = ['portable', 'appimage'].includes(installType);
+  byId('update-hint').textContent = (manual ? 'Güncellemeleri elle denetleyin. ' : '') +
+    'Yeni sürümü GitHub Releases sayfasından işletim sisteminize uygun paketi seçerek kurabilirsiniz.';
+  if (installType === 'mac') byId('lock').title = 'Ekranı kilitle (⌘+Shift+L)';
 }
 
 function renderSettings(next, previous) {
@@ -159,7 +160,7 @@ function renderSettings(next, previous) {
   if (!next.hasPin || next.hasPin !== previous?.hasPin) byId('auto-lock').value = String(next.autoLock);
   byId('auto-lock').disabled = !next.hasPin;
   byId('auto-hint').textContent = next.hasPin
-    ? 'Süre, Windows’taki klavye ve fare hareketsizliğine göre ölçülür.'
+    ? 'Süre, bilgisayardaki klavye ve fare hareketsizliğine göre ölçülür.'
     : 'Otomatik kilidi etkinleştirmek için önce PIN belirleyin.';
   byId('current-pin-wrap').hidden = !next.hasPin;
   byId('pin-remove').hidden = !next.hasPin;

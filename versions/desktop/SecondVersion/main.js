@@ -177,8 +177,8 @@ function failNavigation(code) {
 }
 
 function shortcut(event, input) {
-  if (input.type === 'keyDown' && input.control && input.shift && !input.alt
-    && !input.meta && input.key.toLowerCase() === 'l') {
+  const primary = process.platform === 'darwin' ? input.meta && !input.control : input.control && !input.meta;
+  if (input.type === 'keyDown' && primary && input.shift && !input.alt && input.key.toLowerCase() === 'l') {
     event.preventDefault();
     if (!input.isAutoRepeat) requestLock();
   }
@@ -699,13 +699,18 @@ if (!app.requestSingleInstanceLock()) {
 
   app.whenReady().then(() => {
     if (process.platform === 'win32') app.setAppUserModelId(APP_ID);
-    Menu.setApplicationMenu(null);
+    Menu.setApplicationMenu(process.platform === 'darwin' ? Menu.buildFromTemplate([
+      { label: TITLE, submenu: [{ role: 'about' }, { type: 'separator' }, { role: 'hide' }, { role: 'quit' }] },
+      { label: 'Düzen', submenu: [{ role: 'undo' }, { role: 'redo' }, { type: 'separator' },
+        { role: 'cut' }, { role: 'copy' }, { role: 'paste' }, { role: 'selectAll' }] },
+      { label: 'Pencere', submenu: [{ role: 'minimize' }, { role: 'zoom' }, { role: 'close' }] }
+    ]) : null);
     config = new ConfigStore(app.getPath('userData'));
     nativeTheme.themeSource = config.theme;
     adminSession = configureSession(config.server);
     registerIpc();
     createWindow();
-    if (installType === 'nsis') void checkUpdates();
+    if (['nsis', 'mac', 'linux'].includes(installType)) void checkUpdates();
 
     void checkHealth();
     healthTimer = setInterval(() => { void checkHealth(); }, 30_000);

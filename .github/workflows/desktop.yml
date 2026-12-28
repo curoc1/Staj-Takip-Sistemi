@@ -1,4 +1,4 @@
-name: STS Desktop Windows
+name: STS Desktop 2.1
 on: workflow_dispatch
 permissions:
   contents: read
@@ -11,10 +11,10 @@ jobs:
         working-directory: versions/desktop/SecondVersion
         shell: pwsh
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Install and check
@@ -60,10 +60,82 @@ jobs:
           if (Test-Path "$dest\STS.exe") { throw 'Uninstall failed' }
           Test-StsWindow (Resolve-Path .\dist\STS-Tasinabilir.exe).Path
           Get-FileHash dist\*.exe -Algorithm SHA256 | Format-List
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: STS-Windows
           path: versions/desktop/SecondVersion/dist/STS-*.exe
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 5
+  unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            arch: arm64
+          - os: macos-15-intel
+            arch: x64
+          - os: ubuntu-24.04
+            arch: x64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: versions/desktop/SecondVersion
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Check sources
+        run: |
+          npm ci --no-audit --no-fund
+          npm run check
+          node --test
+      - name: Build and launch macOS disk image
+        if: runner.os == 'macOS'
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          npm run build:mac -- --${{ matrix.arch }}
+          image="dist/STS-macOS-${{ matrix.arch }}.dmg"
+          hdiutil verify "$image"
+          mount="$RUNNER_TEMP/STS-mount"
+          mkdir -p "$mount"
+          hdiutil attach -readonly -nobrowse -mountpoint "$mount" "$image"
+          trap 'hdiutil detach "$mount" || true' EXIT
+          ditto "$mount/STS Masaüstü.app" "$RUNNER_TEMP/STS.app"
+          exe="$RUNNER_TEMP/STS.app/Contents/MacOS/STS Masaüstü"
+          file "$exe"
+          lipo -verify_arch "$(uname -m)" "$exe"
+          "$exe" >"$RUNNER_TEMP/launch.log" 2>&1 &
+          pid=$!
+          sleep 10
+          kill -0 "$pid" || { cat "$RUNNER_TEMP/launch.log"; exit 1; }
+          ps -ax -o command | grep '[S]TS.app/Contents/Frameworks/.*--type=renderer' >/dev/null
+          kill "$pid"
+          shasum -a 256 "$image"
+      - name: Build and test Linux packages
+        if: runner.os == 'Linux'
+        run: |
+          npm run build:linux
+          chmod +x dist/*.AppImage
+          dist/*.AppImage --appimage-extract >/dev/null
+          dpkg-deb -f dist/*.deb Package Version Architecture
+          dpkg-deb -x dist/*.deb debroot
+          find debroot/opt -type f -name sts-desktop | grep .
+          sha256sum dist/*.AppImage dist/*.deb
+      - uses: actions/upload-artifact@v5
+        with:
+          name: STS-${{ matrix.os }}
+          path: |
+            versions/desktop/SecondVersion/dist/*.dmg
+            versions/desktop/SecondVersion/dist/*.AppImage
+            versions/desktop/SecondVersion/dist/*.deb
           if-no-files-found: error
           compression-level: 0
           retention-days: 5
