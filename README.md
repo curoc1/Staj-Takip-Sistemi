@@ -2,6 +2,14 @@
 
 12A Bilişim Teknolojileri 2026-2027 grup yazılım projesi kapsamında geliştirilen **Staj Takip Sistemi** sürümleri tek bir düzenli çatı altında toplanmıştır.
 
+## Windows x64 · Desktop SecondVersion 2.0.0
+
+**[Windows için kurulum](https://github.com/curoc1/Staj-Takip-Sistemi/releases/download/desktop-v2.0.0/STS-Kurulum.exe)** · **[Kurulumsuz çalıştır](https://github.com/curoc1/Staj-Takip-Sistemi/releases/download/desktop-v2.0.0/STS-Tasinabilir.exe)** · [SHA-256](https://github.com/curoc1/Staj-Takip-Sistemi/releases/download/desktop-v2.0.0/SHA256SUMS.txt)
+
+İki EXE dosyasından birini seçin. Paketler dijital olarak imzalanmamıştır. Yönetim uygulaması internet ve kurum hesabı gerektirir.
+
+**[Etkileşimli demo](https://demo.stajtakipsistemi.com/)** · [Çevrimdışı demo ZIP](https://github.com/curoc1/Staj-Takip-Sistemi/releases/download/desktop-v2.0.0/STS-Demo.zip) — Klasörü çıkarıp `index.html` dosyasını açın. Demo örnek verilerle çalışır.
+
 ## 28 Aralık 2026 · Sunum
 
 [Sunum akışı ve sekiz tasarım](sunum/) · [Çevrimdışı renk karşılaştırması](sunum/renkler/) · [Tasarım 4](https://tasarim4.stajtakipsistemi.com/) · [Tasarım 7](https://tasarim7.stajtakipsistemi.com/)
