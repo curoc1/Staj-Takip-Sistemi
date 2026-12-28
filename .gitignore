@@ -13,3 +13,6 @@
 **/Api/
 **/*No AdminPassword/
 node_modules/
+
+.serena/
+**/dist/

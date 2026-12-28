@@ -1,4 +1,6 @@
-# STS Masaüstü Yönetici İstemcisi
+# STS Desktop FirstVersion · Masaüstü Yönetici İstemcisi 1.0.0
+
+Arşiv sürümüdür. [Masaüstü sürümleri](../) üzerinden güncel istemciye ulaşabilirsiniz.
 
 Staj Takip Sistemi’nin mevcut yönetim ekranlarını Windows’ta açan Türkçe Electron istemcisidir. Resmî STS logolarını ve renklerini kullanır. Okullara, raporlara ve denetim günlüğüne hızlı erişim sağlar. Bağlantı durumunu gösterir, sayfaları yazdırır ve PDF olarak kaydeder.
 

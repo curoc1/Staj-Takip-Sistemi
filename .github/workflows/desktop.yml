@@ -1,0 +1,69 @@
+name: STS Desktop Windows
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: versions/desktop/SecondVersion
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install and check
+        run: |
+          npm ci --no-audit --no-fund
+          if ($LASTEXITCODE) { exit 1 }
+          npm run check
+          if ($LASTEXITCODE) { exit 1 }
+          node --test
+      - name: Build NSIS and portable
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npm run build:win
+      - name: Test Windows install, startup, removal and portable startup
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dest = Join-Path $env:RUNNER_TEMP 'STS-Check'
+          function Test-StsWindow {
+            param([string]$Exe)
+            $launch = Start-Process -FilePath $Exe -PassThru
+            for ($i=0; $i -lt 90; $i++) {
+              Start-Sleep 1
+              $window = Get-Process -Name STS -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 -and $_.Responding } | Select-Object -First 1
+              if ($window) {
+                Write-Host "Window opened: $($window.MainWindowTitle)"
+                Start-Sleep 3
+                if ($window.HasExited) { throw "Window exited unexpectedly" }
+                $null = $window.CloseMainWindow()
+                if (!$launch.WaitForExit(15000)) { $launch.Kill($true) }
+                return
+              }
+            }
+            throw "No STS window for $Exe"
+          }
+          $installer = Start-Process -FilePath .\dist\STS-Kurulum.exe -ArgumentList "/S /D=$dest" -Wait -PassThru
+          if ($installer.ExitCode -ne 0) { throw 'Installation failed' }
+          Get-ChildItem $dest
+          Test-StsWindow (Join-Path $dest 'STS.exe')
+          $un = Get-ChildItem $dest -Filter 'Uninstall*.exe' | Select-Object -First 1
+          if (!$un) { throw 'Uninstaller missing' }
+          Start-Process -FilePath $un.FullName -ArgumentList '/S' -Wait
+          Start-Sleep 4
+          if (Test-Path "$dest\STS.exe") { throw 'Uninstall failed' }
+          Test-StsWindow (Resolve-Path .\dist\STS-Tasinabilir.exe).Path
+          Get-FileHash dist\*.exe -Algorithm SHA256 | Format-List
+      - uses: actions/upload-artifact@v4
+        with:
+          name: STS-Windows
+          path: versions/desktop/SecondVersion/dist/STS-*.exe
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 5
